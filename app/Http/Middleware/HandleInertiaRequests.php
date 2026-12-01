@@ -2,6 +2,10 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Client;
+use App\Models\Company;
+use App\Models\Project;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -50,6 +54,15 @@ class HandleInertiaRequests extends Middleware
             'notificationCount' => $request->user()->unreadNotifications()->count(),
             'profile_photo_url' => $request->user()->profile_photo_url,
         ] : null,
+
+        'permissions' => $request->user() ? [
+            'projects.view'  => $request->user()->can('viewAny', Project::class),
+            'projects.create' => $request->user()->can('create', Project::class),
+            'companies.view' => $request->user()->can('viewAny', Company::class),
+            'users.view' => $request->user()->can('viewAny', User::class),
+            'users.create' => $request->user()->can('create', User::class),
+            'clients.view' => $request->user()->can('viewAny', Client::class)
+        ] : [],
             ],
         ]);
     }
