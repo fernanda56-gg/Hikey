@@ -2,6 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Activity;
+use App\Models\Client;
+use App\Models\Company;
+use App\Models\Project;
+use App\Models\Team;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
@@ -37,8 +43,37 @@ class AuthController extends Controller
         return redirect('/');
     }
 
-    //Muestra la pagina principal
-    public function show() {
-        return inertia(('Home/HomePage'));
+    /* Muestra la info de módulos del sistema */
+    public function show(Request $request) {
+
+        // ? Conteo de usuarios
+        $totalUsers = User::withTrashed()->count();
+
+        // ? Conteo de empresas
+        $totalCompanies = Company::count();
+
+        // ? Conteo de proyectos
+        $totalProjects = Project::withTrashed()->count();
+
+        // ? Conteo de clientes
+        $totalClients = Client::count();
+
+        // ? Conteo de equipos
+        $totalTeams = Team::withTrashed()
+        ->distinct('project_id') // ! evita contar id repetidos
+        ->count('project_id'); // ! cuenta solo los diferentes
+
+        // ? Conteo de actividades
+        $totalActivities = Activity::withoutTrashed()->count();
+
+        return inertia('Home/HomePage', [
+            'totalUsers' => $totalUsers,
+            'totalCompanies' => $totalCompanies,
+            'totalProjects' => $totalProjects,
+            'totalClients' => $totalClients,
+            'totalTeams' => $totalTeams,
+            'totalActivities' => $totalActivities,
+            'userName' => $request->user()->name
+        ]);
     }
 }

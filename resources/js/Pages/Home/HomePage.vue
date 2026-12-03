@@ -3,7 +3,9 @@
         <!-- ! Se obtiene el dashboard dependiendo por el rol del user -->
 
         <!-- *admin -->
-        <DashboardAdmin v-if="hasRole('admin')"/>
+        <DashboardAdmin :totalUsers="totalUsers" :totalCompanies="totalCompanies" :totalProjects="totalProjects" :totalClients="totalClients"
+        :totalTeams="totalTeams" :totalActivities="totalActivities" :userName="userName"
+        v-if="hasRole('admin')"/>
 
         <!-- * manager de empresa -->
         <DashboardManager v-if="hasRole('manager')" />
@@ -27,4 +29,15 @@ import { usePermission } from '../../composables/usePermission';
 
 //Comprobar permisos de usuario
 const { hasRole } = usePermission();
+
+// ? Mandar info de registro del sistema
+defineProps({
+    totalUsers: Number,
+    totalCompanies: Number,
+    totalProjects: Number,
+    totalClients: Number,
+    totalTeams: Number,
+    totalActivities: Number,
+    userName: String
+})
 </script>
