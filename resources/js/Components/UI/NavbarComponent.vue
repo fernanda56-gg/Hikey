@@ -76,7 +76,7 @@
 
                 <!-- ! Link de clients -->
                 <Link v-if="permissions['clients.view']" :href="route('clients.index')" class="flex items-center justify-start gap-1.5 font-medium">
-                    <PhUsersThree class="size-4" />
+                    <PhHandshake class="size-4" />
                     Clientes
                 </Link>
 
@@ -203,7 +203,7 @@
 import { Link, usePage} from '@inertiajs/vue3';
 import { ref, watchEffect, computed } from 'vue';
 import { route } from 'ziggy-js';
-import { PhMoonStars, PhSun, PhSignOut, PhBell, PhQuestionMark, PhHouse, PhUser, PhGearSix, PhUserCircle, PhBuilding, PhBuildingOffice, PhKanban, PhPlus, PhUsersThree, PhDotsThreeVertical, PhClipboardText} from '@phosphor-icons/vue';
+import { PhMoonStars, PhSun, PhSignOut, PhBell, PhQuestionMark, PhHouse, PhUser, PhGearSix, PhUserCircle, PhBuilding, PhBuildingOffice, PhKanban, PhPlus, PhHandshake, PhDotsThreeVertical, PhClipboardText} from '@phosphor-icons/vue';
 import { usePermission } from '../../composables/usePermission';
 import { useNotification } from '../../composables/UseNotification';
 

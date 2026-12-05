@@ -107,3 +107,68 @@
     --depth: 1;
     --noise: 0;
 }
+
+/* ! Patron de fondo */
+.bg-cross-pattern {
+    background-color: var(--color-base-100);
+    background-image:
+        radial-gradient(
+            circle,
+            var(--pattern-color, #dddbdb) 1.2px,
+            transparent 1px
+        );
+    background-size: 21px 21px;
+}
+
+[data-theme="daylight"] .bg-cross-pattern {
+    --pattern-color: #dddbdb;
+}
+
+[data-theme="moonlight"] .bg-cross-pattern {
+    --pattern-color: #747474;
+}
+
+/* ! Colores para iconos */
+
+/* * LIGHT MODE */
+:root {
+    --icon-blue-soft: #dbeafe;
+    --icon-blue-solid: #2563EB;
+
+    --icon-green-soft: #ECFDF5;
+    --icon-green-solid: #059669;
+
+    --icon-pink-soft: #fce7f3;
+    --icon-pink-solid: #F472B6;
+
+    --icon-orange-soft: #FFF7ED;
+    --icon-orange-solid: #EA580C;
+
+    --icon-purple-soft: #ede9fe;
+    --icon-purple-solid: #7C3AED;
+
+    --icon-cyan-soft: #ECFEFF;
+    --icon-cyan-solid: #0891B2;
+}
+
+/* * DARK MODE */
+[data-theme="moonlight"] {
+    --icon-blue-soft: #172554;
+    --icon-blue-solid: #60A5FA;
+
+    --icon-green-soft: #064E3B;
+    --icon-green-solid: #34D399;
+
+    --icon-pink-soft: #500724;
+    --icon-pink-solid: #F472B6;
+
+    --icon-orange-soft: #431407;
+    --icon-orange-solid: #FB923C;
+
+    --icon-purple-soft: #2E1065;
+    --icon-purple-solid: #A78BFA;
+
+    --icon-cyan-soft: #164E63;
+    --icon-cyan-solid: #22D3EE;
+}
+
