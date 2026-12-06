@@ -66,6 +66,18 @@ class AuthController extends Controller
         // ? Conteo de actividades
         $totalActivities = Activity::withoutTrashed()->count();
 
+        // * Conteo para graficos
+
+        // ? Usuarios por rol
+        // ? Actividades por estatus
+        $activitiesByStatus = Activity::query()
+        ->selectRaw('status, COUNT(*) as total')
+        ->groupBy('status')
+        ->pluck('total', 'status');
+
+
+        // ? Proyectos por estatus
+
         return inertia('Home/HomePage', [
             'totalUsers' => $totalUsers,
             'totalCompanies' => $totalCompanies,
@@ -73,7 +85,13 @@ class AuthController extends Controller
             'totalClients' => $totalClients,
             'totalTeams' => $totalTeams,
             'totalActivities' => $totalActivities,
-            'userName' => $request->user()->name
+            'userName' => $request->user()->name,
+            'stats' => [
+                'disponibles' => $activitiesByStatus['Disponible'] ?? 0,
+                'progreso' => $activitiesByStatus['En progreso'] ?? 0,
+                'revision' => $activitiesByStatus['Revision'] ?? 0,
+                'completadas' => $activitiesByStatus['Completado'] ?? 0,
+            ]
         ]);
     }
 }

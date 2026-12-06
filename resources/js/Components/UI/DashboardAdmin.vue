@@ -176,6 +176,13 @@
                 </div>
             </div>
         </div>
+
+        <VueApexCharts
+        type="donut"
+        height="320"
+        :options="options"
+        :series="series"
+    />
     </div>
 </template>
 
@@ -185,15 +192,25 @@ import { PhUser, PhBuildingOffice, PhKanban, PhHandshake, PhUsersThree, PhClipbo
 import IconBox from './IconBox.vue';
 import { Link } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
+import VueApexCharts from 'vue3-apexcharts';
 
-defineProps({
+const props = defineProps({
     totalUsers: Number,
     totalCompanies: Number,
     totalProjects: Number,
     totalClients: Number,
     totalTeams: Number,
     totalActivities: Number,
-    userName: String
+    userName: String,
+    stats: {
+        type: Object,
+        default: () => ({
+            disponibles: 0,
+            progreso: 0,
+            revision: 0,
+            completadas: 0
+        })
+    }
 })
 
 // * obtener fecha actual
@@ -205,4 +222,44 @@ const nowDate = computed( () => {
         year: 'numeric'
     }).format(new Date());
 })
+
+// * Obtener las estadisticas para graficas
+const series = computed(() => [
+    Number(props.stats.disponibles),
+    Number(props.stats.progreso),
+    Number(props.stats.revision),
+    Number(props.stats.completadas)
+])
+
+// Configuración
+const options = {
+    chart: {
+        type: 'donut',
+        toolbar: {
+            show: false
+        }
+    },
+    labels: [
+        'Disponibles',
+        'En progreso',
+        'En revisión',
+        'Completadas'
+    ],
+    colors: [
+        '#3B82F6',
+        '#F59E0B',
+        '#8B5CF6',
+        '#10B981'
+    ],
+    legend: {
+        position: 'bottom'
+    },
+    noData: {
+        text: 'No hay datos disponibles'
+    }
+}
+
+console.log('Series:', series.value)
+
+// todo: cambiar grafica pie a barra y dejar quese vea bien
 </script>
