@@ -29,10 +29,12 @@
         "@inertiajs/vue3": "^2.1.6",
         "@phosphor-icons/vue": "^2.2.1",
         "@vueuse/core": "^14.2.0",
+        "apexcharts": "^8.10.0",
         "dayjs": "^1.11.18",
         "notyf": "^3.10.0",
         "playwright": "^1.61.1",
         "sweetalert2": "^11.23.0",
+        "vue3-apexcharts": "^1.11.3",
         "ziggy-js": "^2.6.0"
     },
     "allowScripts": {
