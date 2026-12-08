@@ -1,6 +1,6 @@
 <template>
 
-    <!-- // *Contenedor principal -->
+    <!-- * Contenedor principal -->
     <div class="bg-cross-pattern min-h-screen"> <!-- //? Diseño de puntos de fondo de dashboard -->
 
         <!-- * Bienvenida a usuario -->
@@ -32,7 +32,7 @@
                                 <p class="text-4xl font-semibold text-neutral font-stretch-250%">{{ totalUsers }}</p>
                                 <div class="flex items-center justify-start gap-2">
                                     <PhCircle class="size-2 text-[#2563EB]" weight="fill" />
-                                    <span class="text-sm font-extralight text-zinc-400">Usuarios registrados</span>
+                                    <span class="text-sm font-light text-zinc-400">Usuarios registrados</span>
                                 </div>
 
                             </div>
@@ -59,7 +59,7 @@
                                 <p class="text-4xl font-semibold text-neutral font-stretch-250%">{{ totalCompanies }}</p>
                                 <div class="flex items-center justify-start gap-2">
                                     <PhCircle class="size-2 text-[#7C3AED]" weight="fill" />
-                                    <span class="text-sm font-extralight text-zinc-400">Empresas registradas</span>
+                                    <span class="text-sm font-light text-zinc-400">Empresas registradas</span>
                                 </div>
 
                             </div>
@@ -86,7 +86,7 @@
                                 <p class="text-4xl font-semibold text-neutral font-stretch-250%">{{ totalProjects }}</p>
                                 <div class="flex items-center justify-start gap-2">
                                     <PhCircle class="size-2 text-[#0891B2]" weight="fill" />
-                                    <span class="text-sm font-extralight text-zinc-400">Proyectos registrados</span>
+                                    <span class="text-sm font-light text-zinc-400">Proyectos registrados</span>
                                 </div>
 
                             </div>
@@ -113,7 +113,7 @@
                                 <p class="text-4xl font-semibold text-neutral font-stretch-250%">{{ totalClients }}</p>
                                 <div class="flex items-center justify-start gap-2">
                                     <PhCircle class="size-2 text-[#EA580C]" weight="fill" />
-                                    <span class="text-sm font-extralight text-zinc-400">Clientes registrados</span>
+                                    <span class="text-sm font-light text-zinc-400">Clientes registrados</span>
                                 </div>
 
                             </div>
@@ -140,7 +140,7 @@
                                 <p class="text-4xl font-semibold text-neutral font-stretch-250%">{{ totalTeams }}</p>
                                 <div class="flex items-center justify-start gap-2">
                                     <PhCircle class="size-2 text-[#059669]" weight="fill" />
-                                    <span class="text-sm font-extralight text-zinc-400">Equipos registrados</span>
+                                    <span class="text-sm font-light text-zinc-400">Equipos registrados</span>
                                 </div>
 
                             </div>
@@ -167,7 +167,7 @@
                                 <p class="text-4xl font-semibold text-neutral font-stretch-250%">{{ totalActivities }}</p>
                                 <div class="flex items-center justify-start gap-2">
                                     <PhCircle class="size-2 text-[#F472B6]" weight="fill" />
-                                    <span class="text-sm font-extralight text-zinc-400">Actividades registradas</span>
+                                    <span class="text-sm font-light text-zinc-400">Actividades registradas</span>
                                 </div>
 
                             </div>
@@ -177,12 +177,17 @@
             </div>
         </div>
 
-        <VueApexCharts
-        type="donut"
-        height="320"
-        :options="options"
-        :series="series"
-    />
+        <!-- * Contenedor de gráficas -->
+        <div class="flex items-center justify-center gap-2 flex-row p-4">
+
+            <!-- ! Contenedor de gráfico de actividades -->
+            <div class="card w-96 bg-base-200 card-xs md:card-md shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title text-lg font-black text-neutral">Estatus de actividades</h2>
+                    <VueApexCharts type="donut" height="250" :options="activitiesOptions" :series="activitiesSeries" />
+                </div>
+            </div>
+        </div>
     </div>
 </template>
 
@@ -224,7 +229,7 @@ const nowDate = computed( () => {
 })
 
 // * Obtener las estadisticas para graficas
-const series = computed(() => [
+const activitiesSeries = computed(() => [
     Number(props.stats.disponibles),
     Number(props.stats.progreso),
     Number(props.stats.revision),
@@ -232,7 +237,7 @@ const series = computed(() => [
 ])
 
 // Configuración
-const options = {
+const activitiesOptions = {
     chart: {
         type: 'donut',
         toolbar: {
@@ -246,20 +251,20 @@ const options = {
         'Completadas'
     ],
     colors: [
-        '#3B82F6',
-        '#F59E0B',
-        '#8B5CF6',
-        '#10B981'
+        '#118ab2',
+        '#ffd166',
+        '#ef476f',
+        '#06d6a0'
     ],
     legend: {
-        position: 'bottom'
+        position: 'bottom',
+        labels: {
+            colors: getComputedStyle(document.documentElement)
+                .getPropertyValue('--bc').trim()
+        }
     },
     noData: {
         text: 'No hay datos disponibles'
     }
 }
-
-console.log('Series:', series.value)
-
-// todo: cambiar grafica pie a barra y dejar quese vea bien
 </script>
