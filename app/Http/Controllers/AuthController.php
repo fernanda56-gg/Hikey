@@ -11,6 +11,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
+use Spatie\Permission\Models\Role;
 
 class AuthController extends Controller
 {
@@ -69,6 +70,10 @@ class AuthController extends Controller
         // * Conteo para graficos
 
         // ? Usuarios por rol
+        $userByRole = $request->user()->hasRole('admin')
+        ? Role::withCount('users')->pluck('users_count', 'name')
+        : null;
+
         // ? Actividades por estatus
         $activitiesByStatus = Activity::query()
         ->selectRaw('status, COUNT(*) as total')
@@ -77,6 +82,10 @@ class AuthController extends Controller
 
 
         // ? Proyectos por estatus
+        $projectsByStatus = Project::query()
+        ->selectRaw('status, COUNT(*) as total')
+        ->groupBy('status')
+        ->pluck('total', 'status');
 
         return inertia('Home/HomePage', [
             'totalUsers' => $totalUsers,
@@ -91,6 +100,17 @@ class AuthController extends Controller
                 'progreso' => $activitiesByStatus['En progreso'] ?? 0,
                 'revision' => $activitiesByStatus['Revision'] ?? 0,
                 'completadas' => $activitiesByStatus['Completado'] ?? 0,
+            ],
+            'roleStats' => [
+                'admin' => $userByRole['admin'] ?? 0,
+                'manager' => $userByRole['manager'] ?? 0,
+                'team-leader' => $userByRole['team-leader'] ?? 0,
+                'user' => $userByRole['user'] ?? 0,
+            ],
+            'projectStats' => [
+                'pendiente' => $projectsByStatus['Pendiente'] ?? 0,
+                'progreso' => $projectsByStatus['En progreso'] ?? 0,
+                'completado' => $projectsByStatus['Completado'] ?? 0
             ]
         ]);
     }

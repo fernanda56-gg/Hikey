@@ -178,13 +178,37 @@
         </div>
 
         <!-- * Contenedor de gráficas -->
-        <div class="flex items-center justify-center gap-2 flex-row p-4">
+        <div class="flex items-center justify-center gap-4 flex-row p-4">
+
+            <!-- ! Contenedor de actividad reciente en el sistema -->
+            <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title text-lg font-black text-neutral">Actividades recientes</h2>
+                    <p>adelante</p>
+                </div>
+            </div>
 
             <!-- ! Contenedor de gráfico de actividades -->
-            <div class="card w-96 bg-base-200 card-xs md:card-md shadow-sm">
+            <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
                     <h2 class="card-title text-lg font-black text-neutral">Estatus de actividades</h2>
-                    <VueApexCharts type="donut" height="250" :options="activitiesOptions" :series="activitiesSeries" />
+                    <VueApexCharts type="donut" height="230" :options="activitiesOptions" :series="activitiesSeries" />
+                </div>
+            </div>
+
+            <!-- ! Contenedor de gráfico de usuarios -->
+            <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title text-lg font-black text-neutral">Roles de usuario</h2>
+                    <VueApexCharts type="donut" height="230" :options="roleOptions" :series="roleSeries" />
+                </div>
+            </div>
+
+            <!-- ! Contenedor de gráfico de proyectos -->
+            <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title text-lg font-black text-neutral">Estatus de proyectos</h2>
+                    <VueApexCharts type="donut" height="230" :options="projectOptions" :series="projectSeries" />
                 </div>
             </div>
         </div>
@@ -207,15 +231,9 @@ const props = defineProps({
     totalTeams: Number,
     totalActivities: Number,
     userName: String,
-    stats: {
-        type: Object,
-        default: () => ({
-            disponibles: 0,
-            progreso: 0,
-            revision: 0,
-            completadas: 0
-        })
-    }
+    stats: Object,
+    roleStats: Object,
+    projectStats: Object
 })
 
 // * obtener fecha actual
@@ -228,6 +246,8 @@ const nowDate = computed( () => {
     }).format(new Date());
 })
 
+// ! Actividades
+
 // * Obtener las estadisticas para graficas
 const activitiesSeries = computed(() => [
     Number(props.stats.disponibles),
@@ -236,13 +256,9 @@ const activitiesSeries = computed(() => [
     Number(props.stats.completadas)
 ])
 
-// Configuración
+// * Configuración
 const activitiesOptions = {
-    chart: {
-        type: 'donut',
-        toolbar: {
-            show: false
-        }
+    chart: { type: 'donut', toolbar: { show: false }
     },
     labels: [
         'Disponibles',
@@ -256,15 +272,63 @@ const activitiesOptions = {
         '#ef476f',
         '#06d6a0'
     ],
-    legend: {
-        position: 'bottom',
-        labels: {
-            colors: getComputedStyle(document.documentElement)
-                .getPropertyValue('--bc').trim()
-        }
+    legend: { position: 'bottom' },
+    noData: { text: 'No hay datos disponibles' }
+}
+
+// ! Usuarios
+
+// * Obtener las estadisticas para graficas
+const roleOrder = ['admin', 'manager', 'team-leader', 'user']
+
+const roleLabels = {
+    admin: 'Admin',
+    manager: 'Manager',
+    'team-leader': 'Líder de equipo',
+    user: 'Usuario',
+}
+
+const roleSeries = computed(() =>
+    roleOrder.map(r => Number(props.roleStats?.[r] ?? 0))
+)
+
+// * Configuración
+const roleOptions = {
+    chart: { id: 'usuarios-rol', toolbar: { show: false } },
+    labels: roleOrder.map(r => roleLabels[r]),
+    colors: [ '#118ab2',
+        '#ffd166',
+        '#ef476f',
+        '#06d6a0'],
+    legend: { position: 'bottom' },
+    noData: { text: 'No hay datos disponibles' },
+}
+
+// ! Proyectos
+
+// * Obtener las estadisticas para graficas
+const projectSeries = computed(() => [
+    Number(props.projectStats.pendiente),
+    Number(props.projectStats.progreso),
+    Number(props.projectStats.completado),
+])
+
+// * Configuración
+const projectOptions = {
+    chart: { type: 'donut', toolbar: { show: false }
     },
-    noData: {
-        text: 'No hay datos disponibles'
-    }
+    labels: [
+        'Pendientes',
+        'En progreso',
+        'Completadas'
+    ],
+    colors: [
+        '#118ab2',
+        '#ffd166',
+        '#ef476f',
+        '#06d6a0'
+    ],
+    legend: { position: 'bottom' },
+    noData: { text: 'No hay datos disponibles' }
 }
 </script>

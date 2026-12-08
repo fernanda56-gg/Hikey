@@ -4,7 +4,7 @@
 
         <!-- *admin -->
         <DashboardAdmin :totalUsers="totalUsers" :totalCompanies="totalCompanies" :totalProjects="totalProjects" :totalClients="totalClients"
-        :totalTeams="totalTeams" :totalActivities="totalActivities" :userName="userName" :stats="stats"
+        :totalTeams="totalTeams" :totalActivities="totalActivities" :userName="userName" :stats="stats" :roleStats="roleStats" :projectStats="projectStats"
         v-if="hasRole('admin')"/>
 
         <!-- * manager de empresa -->
@@ -39,14 +39,8 @@ defineProps({
     totalTeams: Number,
     totalActivities: Number,
     userName: String,
-    stats: {
-        type: Object,
-        default: () => ({
-            disponibles: 0,
-            progreso: 0,
-            revision: 0,
-            completadas: 0
-        })
-    }
+    stats: Object,
+    roleStats: Object,
+    projectStats: Object
 })
 </script>
