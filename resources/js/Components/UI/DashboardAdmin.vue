@@ -188,14 +188,6 @@
                 </div>
             </div>
 
-            <!-- ! Contenedor de gráfico de actividades -->
-            <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
-                <div class="card-body">
-                    <h2 class="card-title text-lg font-black text-neutral">Estatus de actividades</h2>
-                    <VueApexCharts type="donut" height="230" :options="activitiesOptions" :series="activitiesSeries" />
-                </div>
-            </div>
-
             <!-- ! Contenedor de gráfico de usuarios -->
             <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
@@ -209,6 +201,14 @@
                 <div class="card-body">
                     <h2 class="card-title text-lg font-black text-neutral">Estatus de proyectos</h2>
                     <VueApexCharts type="donut" height="230" :options="projectOptions" :series="projectSeries" />
+                </div>
+            </div>
+
+            <!-- ! Contenedor de gráfico de actividades -->
+            <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title text-lg font-black text-neutral">Estatus de actividades</h2>
+                    <VueApexCharts type="donut" height="230" :options="activitiesOptions" :series="activitiesSeries" />
                 </div>
             </div>
         </div>
@@ -320,7 +320,7 @@ const projectOptions = {
     labels: [
         'Pendientes',
         'En progreso',
-        'Completadas'
+        'Completados'
     ],
     colors: [
         '#118ab2',
