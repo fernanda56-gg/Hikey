@@ -1,0 +1,98 @@
+{
+    "$schema": "https://larecipe.saleem.dev/schemas/3.x/navigation.json",
+    "groups": [
+        {
+            "group": "Inicio",
+            "pages": [
+                "overview",
+                "roles",
+                {
+                    "page": "menu-admin",
+                    "label": "Menu"
+                },
+                {
+                    "page": "ajustes",
+                    "label": "Ajustes"
+                },
+                {
+                    "page": "forgot-password",
+                    "label": "Recuperar contraseña"
+                }
+            ]
+        },
+        {
+            "group": "Usuarios",
+            "pages": [
+                {
+                    "page": "users/create-user",
+                    "label": "Crear usuario"
+                },
+                "users/show-user",
+                {
+                    "page": "users/edit-user",
+                    "label": "Editar usuario"
+                },
+                "users/delete-user"
+            ]
+        },
+        {
+            "group": "Empresas",
+            "pages": [
+                "company/create-company",
+                "company/show-company",
+                "company/edit-company",
+                "company/delete-company",
+                "company/join-company",
+                "company/leave-company",
+                "company/members-list",
+                {
+                    "page": "company/send-invitation",
+                    "label": "Invitación a usuarios"
+                }
+            ]
+        },
+        {
+            "group": "Proyectos",
+            "pages": [
+                "projects/create-project",
+                {
+                    "page": "projects/show-project",
+                    "label": "Lista de proyectos"
+                },
+                "projects/edit-project",
+                "projects/update-status-project",
+                "projects/delete-project"
+            ]
+        },
+        {
+            "group": "Clientes",
+            "pages": [
+                {
+                    "page": "clients/create-client",
+                    "label": "Crear cliente"
+                },
+                "clients/show-client",
+                "clients/edit-client",
+                "clients/delete-client",
+                {
+                    "page": "clients/attach-client",
+                    "label": "Vincular cliente"
+                }
+            ]
+        },
+        {
+            "group": "Equipos",
+            "pages": [
+                {
+                    "page": "teams/create-team",
+                    "label": "Crear equipo"
+                },
+                {
+                    "page": "teams/leader-team",
+                    "label": "Líder de equipo"
+                },
+                "teams/members-team"
+            ]
+        }
+    ]
+}

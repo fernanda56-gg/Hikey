@@ -1,0 +1,24 @@
+{
+    "$schema": "https://larecipe.saleem.dev/schemas/3.x/larecipe.json",
+    "name": "Hikey",
+    "description": "",
+    "theme": {
+        "accent": "#6ADC94"
+    },
+    "versions": [
+        {
+            "id": "admin"
+        },
+        {
+            "id": "manager"
+        },
+        {
+            "id": "team-leader"
+        },
+        {
+            "id": "user",
+            "default": true
+        }
+    ],
+    "landing": "overview"
+}

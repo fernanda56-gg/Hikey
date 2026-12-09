@@ -1,0 +1,16 @@
+---
+title: Usuarios
+---
+
+# Usuarios
+ 
+## Visualizar cliente {#section-client-project}
+
+Una vez que el cliente haya sido registrado, te llevara de regreso a la pagina de visualización de proyecto pero en esta ocasión se vera diferente ya que tendrás la información de tu cliente. Ademas contaras con los siguientes acciones en el apartado de cliente:
+
+<ul>
+<li><img src="/images/all/at.png" width="20" height="20"/>: Al hacer click copias el correo del cliente</li>
+<li><img src="/images/all/phone.png" width="20" height="20"/>: Al hacer click copias el numero de teléfono del cliente</li>
+</ul>
+
+<img src="/images/user-img/client-info-2.png" width="40%" height="40%"/>

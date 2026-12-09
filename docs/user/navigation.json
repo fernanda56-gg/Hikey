@@ -1,0 +1,67 @@
+{
+    "$schema": "https://larecipe.saleem.dev/schemas/3.x/navigation.json",
+    "groups": [
+        {
+            "group": "Inicio",
+            "pages": [
+                "overview",
+                {
+                    "page": "menu-user",
+                    "label": "Menu"
+                },
+                {
+                    "page": "settings",
+                    "label": "Ajustes"
+                },
+                {
+                    "page": "forgot-password",
+                    "label": "Recuperar contraseña"
+                }
+            ]
+        },
+        {
+            "group": "Empresas",
+            "pages": [
+                {
+                    "page": "company/create-company",
+                    "label": "Crear empresa"
+                },
+                {
+                    "page": "company/join-company",
+                    "label": "Unirse a empresa"
+                },
+                {
+                    "page": "company/members-list",
+                    "label": "Lista de miembros"
+                }
+            ]
+        },
+        {
+            "group": "Proyectos",
+            "pages": [
+                {
+                    "page": "projects/show-projects",
+                    "label": "Lista de proyectos"
+                }
+            ]
+        },
+        {
+            "group": "Clientes",
+            "pages": [
+                {
+                    "page": "clients/show-client",
+                    "label": "Visualizar clientes"
+                }
+            ]
+        },
+        {
+            "group": "Equipos",
+            "pages": [
+                {
+                    "page": "teams/show-team",
+                    "label": "Visualizar equipo"
+                }
+            ]
+        }
+    ]
+}

@@ -24071,6 +24071,372 @@ namespace Barryvdh\Debugbar\Facades {
             }
     }
 
+namespace Laravel\Mcp\Facades {
+    /**
+     * @see Registrar
+     */
+    class Mcp {
+        /**
+         * @param class-string<Server> $serverClass
+         * @static
+         */
+        public static function web($route, $serverClass)
+        {
+            /** @var \Laravel\Mcp\Server\Registrar $instance */
+            return $instance->web($route, $serverClass);
+        }
+
+        /**
+         * @param class-string<Server> $serverClass
+         * @static
+         */
+        public static function local($handle, $serverClass)
+        {
+            /** @var \Laravel\Mcp\Server\Registrar $instance */
+            return $instance->local($handle, $serverClass);
+        }
+
+        /**
+         * @param \Closure():  Client  $factory
+         * @static
+         */
+        public static function registerClient($name, $factory)
+        {
+            /** @var \Laravel\Mcp\Server\Registrar $instance */
+            return $instance->registerClient($name, $factory);
+        }
+
+        /**
+         * @static
+         */
+        public static function client($name)
+        {
+            /** @var \Laravel\Mcp\Server\Registrar $instance */
+            return $instance->client($name);
+        }
+
+        /**
+         * @param \Closure(string, TokenSet):  mixed|array{0: class-string, 1: string}  $handler
+         * @param array<int, string>|string $middleware
+         * @param array<string, mixed> $clientMetadata
+         * @static
+         */
+        public static function oAuthRoutesFor($client, $handler, $middleware = 'web', $connectUri = null, $callbackUri = null, $clientMetadataUri = null, $clientMetadata = [])
+        {
+            /** @var \Laravel\Mcp\Server\Registrar $instance */
+            return $instance->oAuthRoutesFor($client, $handler, $middleware, $connectUri, $callbackUri, $clientMetadataUri, $clientMetadata);
+        }
+
+        /**
+         * @static
+         */
+        public static function getLocalServer($handle)
+        {
+            /** @var \Laravel\Mcp\Server\Registrar $instance */
+            return $instance->getLocalServer($handle);
+        }
+
+        /**
+         * @static
+         */
+        public static function getWebServer($route)
+        {
+            /** @var \Laravel\Mcp\Server\Registrar $instance */
+            return $instance->getWebServer($route);
+        }
+
+        /**
+         * @return array<string, callable|Route>
+         * @static
+         */
+        public static function servers()
+        {
+            /** @var \Laravel\Mcp\Server\Registrar $instance */
+            return $instance->servers();
+        }
+
+        /**
+         * @static
+         */
+        public static function oauthRoutes($oauthPrefix = 'oauth', $registration = true)
+        {
+            /** @var \Laravel\Mcp\Server\Registrar $instance */
+            return $instance->oauthRoutes($oauthPrefix, $registration);
+        }
+
+        /**
+         * @return array<string, string>
+         * @static
+         */
+        public static function ensureMcpScope()
+        {
+            return \Laravel\Mcp\Server\Registrar::ensureMcpScope();
+        }
+
+        /**
+         * Register a custom macro.
+         *
+         * @param string $name
+         * @param object|callable $macro
+         * @param-closure-this static  $macro
+         * @return void
+         * @static
+         */
+        public static function macro($name, $macro)
+        {
+            \Laravel\Mcp\Server\Registrar::macro($name, $macro);
+        }
+
+        /**
+         * Mix another object into the class.
+         *
+         * @param object $mixin
+         * @param bool $replace
+         * @return void
+         * @throws \ReflectionException
+         * @static
+         */
+        public static function mixin($mixin, $replace = true)
+        {
+            \Laravel\Mcp\Server\Registrar::mixin($mixin, $replace);
+        }
+
+        /**
+         * Checks if macro is registered.
+         *
+         * @param string $name
+         * @return bool
+         * @static
+         */
+        public static function hasMacro($name)
+        {
+            return \Laravel\Mcp\Server\Registrar::hasMacro($name);
+        }
+
+        /**
+         * Flush the existing macros.
+         *
+         * @return void
+         * @static
+         */
+        public static function flushMacros()
+        {
+            \Laravel\Mcp\Server\Registrar::flushMacros();
+        }
+
+            }
+    }
+
+namespace LaRecipe\Facades {
+    /**
+     * @see \LaRecipe\LaRecipe
+     */
+    class LaRecipe {
+        /**
+         * Define a component the docs may use, with its props, its server fallback
+         * (works without JavaScript) and its Markdown form (what agents read).
+         *
+         * @static
+         */
+        public static function component($name)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->component($name);
+        }
+
+        /**
+         * @param \Closure(EnvironmentBuilderInterface, RenderState):  void $extender
+         * @static
+         */
+        public static function extendMarkdown($extender)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->extendMarkdown($extender);
+        }
+
+        /**
+         * @param \Closure(Container, SetConfig):  ContentSource $factory
+         * @static
+         */
+        public static function extendSources($driver, $factory)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->extendSources($driver, $factory);
+        }
+
+        /**
+         * @param \Closure(Container, array):  SearchDriver $factory
+         * @static
+         */
+        public static function extendSearch($driver, $factory)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->extendSearch($driver, $factory);
+        }
+
+        /**
+         * @return array<string, Closure>
+         * @static
+         */
+        public static function searchDrivers()
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->searchDrivers();
+        }
+
+        /**
+         * Choose which fields of the signed-in user reach the browser (for custom
+         * components). Nothing is shared unless the host opts in.
+         *
+         * @param \Closure(object):  array  $resolver
+         * @static
+         */
+        public static function shareUser($resolver)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->shareUser($resolver);
+        }
+
+        /**
+         * @static
+         */
+        public static function sharedUser($user)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->sharedUser($user);
+        }
+
+        /**
+         * @param \Closure(DocSet):  mixed $callback returns HTML, a View or Htmlable for the <head>
+         * @static
+         */
+        public static function head($callback)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->head($callback);
+        }
+
+        /**
+         * @return list<Closure>
+         * @static
+         */
+        public static function headCallbacks()
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->headCallbacks();
+        }
+
+        /**
+         * A hidden CSRF input for component fallbacks. Rendered pages are cached and
+         * shared, so the token is filled in when each response is sent.
+         *
+         * @static
+         */
+        public static function csrfField()
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->csrfField();
+        }
+
+        /**
+         * @static
+         */
+        public static function useCspNonce($nonce)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->useCspNonce($nonce);
+        }
+
+        /**
+         * @static
+         */
+        public static function cspNonce()
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->cspNonce();
+        }
+
+        /**
+         * @static
+         */
+        public static function set($key = null)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->set($key);
+        }
+
+        /**
+         * Add routes inside every doc set's route group, before the page catch-all.
+         *
+         * Used by LaRecipe's own domains (llms.txt, MCP, search, admin) and by hosts.
+         *
+         * @param \Closure(Router, SetConfig):  void  $callback
+         * @static
+         */
+        public static function routes($callback)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->routes($callback);
+        }
+
+        /**
+         * @return list<Closure>
+         * @static
+         */
+        public static function routeCallbacks()
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->routeCallbacks();
+        }
+
+        /**
+         * @param \Closure(Router):  void $callback routes outside any set
+         * @static
+         */
+        public static function globalRoutes($callback)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->globalRoutes($callback);
+        }
+
+        /**
+         * @return list<Closure>
+         * @static
+         */
+        public static function globalRouteCallbacks()
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->globalRouteCallbacks();
+        }
+
+        /**
+         * Register an MCP tool class with the docs server. Author tools (writes) are
+         * exposed on the local server, and on the web only for database sets with
+         * mcp.web.author_tools enabled. Local tools (they read the developer's
+         * working tree) are exposed on the local server only.
+         *
+         * @param class-string<Tool> $tool
+         * @static
+         */
+        public static function mcpTool($tool, $author = false, $local = false)
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->mcpTool($tool, $author, $local);
+        }
+
+        /**
+         * @return \LaRecipe\array<class-string, array{author: bool, local: bool}>
+         * @static
+         */
+        public static function mcpTools()
+        {
+            /** @var \LaRecipe\LaRecipe $instance */
+            return $instance->mcpTools();
+        }
+
+            }
+    }
+
 namespace Maatwebsite\Excel\Facades {
     /**
      */
@@ -29559,7 +29925,8 @@ namespace  {
     class View extends \Illuminate\Support\Facades\View {}
     class Vite extends \Illuminate\Support\Facades\Vite {}
     class Debugbar extends \Barryvdh\Debugbar\Facades\Debugbar {}
-    class LaRecipe extends \BinaryTorch\LaRecipe\LaRecipe {}
+    class Mcp extends \Laravel\Mcp\Facades\Mcp {}
+    class LaRecipe extends \LaRecipe\Facades\LaRecipe {}
     class Excel extends \Maatwebsite\Excel\Facades\Excel {}
 }
 

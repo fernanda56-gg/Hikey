@@ -1,0 +1,119 @@
+{
+    "$schema": "https://larecipe.saleem.dev/schemas/3.x/navigation.json",
+    "groups": [
+        {
+            "group": "Inicio",
+            "pages": [
+                "overview",
+                {
+                    "page": "menu-manager",
+                    "label": "Menu"
+                },
+                {
+                    "page": "settings",
+                    "label": "Ajustes de cuenta"
+                },
+                {
+                    "page": "forgot-password",
+                    "label": "Recuperar contraseña"
+                }
+            ]
+        },
+        {
+            "group": "Empresas",
+            "pages": [
+                {
+                    "page": "company/show-company",
+                    "label": "Visualizar empresa"
+                },
+                {
+                    "page": "company/edit-company",
+                    "label": "Editar empresa"
+                },
+                {
+                    "page": "company/delete-company",
+                    "label": "Eliminar empresa"
+                },
+                {
+                    "page": "company/members-list",
+                    "label": "Lista de miembros"
+                },
+                {
+                    "page": "company/leave-company",
+                    "label": "Abandonar empresa"
+                },
+                {
+                    "page": "company/send-invitation",
+                    "label": "Invitación a usuarios"
+                }
+            ]
+        },
+        {
+            "group": "Proyectos",
+            "pages": [
+                {
+                    "page": "projects/create-project",
+                    "label": "Crear proyecto"
+                },
+                {
+                    "page": "projects/show-project",
+                    "label": "Lista de proyectos"
+                },
+                {
+                    "page": "projects/edit-project",
+                    "label": "Editar proyecto"
+                },
+                {
+                    "page": "projects/delete-project",
+                    "label": "Eliminar proyecto"
+                },
+                {
+                    "page": "projects/update-status-project",
+                    "label": "Actualizar estatus de proyecto"
+                }
+            ]
+        },
+        {
+            "group": "Clientes",
+            "pages": [
+                {
+                    "page": "clients/create-client",
+                    "label": "Crear cliente"
+                },
+                {
+                    "page": "clients/show-client",
+                    "label": "Lista de clientes"
+                },
+                {
+                    "page": "clients/edit-client",
+                    "label": "Editar cliente"
+                },
+                {
+                    "page": "clients/delete-client",
+                    "label": "Eliminar cliente"
+                },
+                {
+                    "page": "clients/assign-client",
+                    "label": "Vincular cliente"
+                }
+            ]
+        },
+        {
+            "group": "Equipos",
+            "pages": [
+                {
+                    "page": "teams/create-team",
+                    "label": "Crear equipo"
+                },
+                {
+                    "page": "teams/leader-team",
+                    "label": "Líder de equipo"
+                },
+                {
+                    "page": "teams/members-team",
+                    "label": "Miembro de equipo"
+                }
+            ]
+        }
+    ]
+}

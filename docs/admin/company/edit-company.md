@@ -1,0 +1,15 @@
+---
+title: 'Editar empresa'
+---
+
+# Editar empresa
+
+## Editar información de empresa {#section-edit}
+
+Ve al apartado de **Empresa** y haz click en el botón de editar <img src="/images/all/pencil.png" width="24" height="24"/> .
+
+<img src="/images/user-img/company-info-2.png" width="90%" height="90%"/>
+
+Actualiza la información de tu empresa y guarda los cambios. Asegúrate de que la información cumpla con los requisitos, ya que de lo contrario el sistema no actualizara la información.
+
+<img src="/images/user-img/edit-company.png" width="90%" height="90%"/>
