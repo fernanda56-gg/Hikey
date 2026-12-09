@@ -12,11 +12,14 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
+use Override;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasRoles, SoftDeletes, CanResetPassword;
+    use HasFactory, Notifiable, HasRoles, SoftDeletes, CanResetPassword, LogsActivity;
 
     /**
      * The attributes that are mass assignable.
@@ -131,5 +134,13 @@ class User extends Authenticatable implements MustVerifyEmail
                 fn($query, $value) => $query->where('name', 'like', "%$value%")
             );
         return $query;
+    }
+
+    // * Para obtener los logs de la actividad reciente
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+        ->logOnly(['name', 'last_name', 'email'])
+        ->logOnlyDirty();
     }
 }

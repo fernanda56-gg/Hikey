@@ -10,12 +10,14 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 use App\Observers\ProjectObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Override;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 #[ObservedBy([ProjectObserver::class])]
 class Project extends Model
 {
     //
-    use HasFactory, SoftDeletes;
+    use HasFactory, SoftDeletes, LogsActivity;
 
     protected $fillable = [
         'name',
@@ -147,5 +149,11 @@ class Project extends Model
             );
     }
 
-
+    // * Obtiene las actividades recientes del modelo
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+        ->logFillable()
+        ->logOnlyDirty();
+    }
 }

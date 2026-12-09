@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Spatie\Permission\Models\Role;
+use Spatie\Activitylog\Models\Activity as ActivityLog;
 
 class AuthController extends Controller
 {
@@ -87,6 +88,28 @@ class AuthController extends Controller
         ->groupBy('status')
         ->pluck('total', 'status');
 
+        //* Info de actividad reciente en el sistema
+        $recentActivity = ActivityLog::with('causer')
+        ->latest()
+        ->take(10)
+        ->get()
+        ->map(fn ($log) => [
+            'text' => ($log->causer?->name ?? 'Sistema') . ', ' . match ($log->description) {
+                'created' => 'creó',
+                'updated' => 'editó',
+                'deleted' => 'eliminó',
+            default => $log->description,
+        } . ' ' . match (class_basename($log->subject_type)) {
+            'Project' => 'el proyecto',
+            'Activity' => 'la actividad',
+            'Company' => 'la empresa',
+            'Client' => 'el cliente',
+            'Team' => 'el equipo',
+            default => 'un registro',
+            } . ' ' . ($log->subject?->name ?? ''),
+            'at' => $log->created_at,
+        ]);
+
         return inertia('Home/HomePage', [
             'totalUsers' => $totalUsers,
             'totalCompanies' => $totalCompanies,
@@ -111,7 +134,8 @@ class AuthController extends Controller
                 'pendiente' => $projectsByStatus['Pendiente'] ?? 0,
                 'progreso' => $projectsByStatus['En progreso'] ?? 0,
                 'completado' => $projectsByStatus['Completado'] ?? 0
-            ]
+            ],
+            'recentActivity' => $recentActivity
         ]);
     }
 }

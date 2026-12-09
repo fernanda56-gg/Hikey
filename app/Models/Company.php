@@ -10,12 +10,14 @@ use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use App\Observers\CompanyObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Spatie\Activitylog\Models\Concerns\LogsActivity;
+use Spatie\Activitylog\Support\LogOptions;
 
 #[ObservedBy([CompanyObserver::class])]
 class Company extends Model
 {
     //
-    use HasFactory;
+    use HasFactory, LogsActivity;
 
     protected $fillable = [
         'name',
@@ -82,5 +84,13 @@ class Company extends Model
                 $filters['country'] ?? false,
                 fn($query, $value) => $query->where('country', 'like', "%$value%")
             );
+    }
+
+    // * Obtiene las actividades recientes del modelo
+    public function getActivitylogOptions(): LogOptions
+    {
+        return LogOptions::defaults()
+        ->logFillable()
+        ->logOnlyDirty();
     }
 }

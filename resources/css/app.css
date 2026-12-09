@@ -114,7 +114,7 @@
     background-image:
         radial-gradient(
             circle,
-            var(--pattern-color, #dddbdb) 1.2px,
+            var(--pattern-color, #dddbdb) 1px,
             transparent 1px
         );
     background-size: 21px 21px;

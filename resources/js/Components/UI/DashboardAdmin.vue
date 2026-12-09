@@ -177,22 +177,33 @@
             </div>
         </div>
 
-        <!-- * Contenedor de gráficas -->
-        <div class="flex items-center justify-center gap-4 flex-row p-4">
-
-            <!-- ! Contenedor de actividad reciente en el sistema -->
+        <!-- ? Contenedor de actividades recientes -->
+        <div class="">
             <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
                     <h2 class="card-title text-lg font-black text-neutral">Actividades recientes</h2>
-                    <p>adelante</p>
+                    <ul class="space-y-2">
+                        <li v-for="(item, i) in recentActivity" :key="i" class="flex justify-between gap-2 text-sm">
+                            <span>{{ item.text }}</span>
+                            <time class="text-xs text-slate-400">{{ formatDateTime(item.at) }}</time>
+                        </li>
+                    </ul>
+                    <div v-if="!recentActivity?.length" class="flex items-center justify-start gap-1 text-zinc-400/60">
+                        <PhX class="size-5" />
+                        <span class="font-semibold text-base">Sin actividad reciente.</span>
+                    </div>
                 </div>
             </div>
+        </div>
+
+        <!-- * Contenedor de gráficas -->
+        <div class="flex items-center justify-center gap-4 flex-col md:flex-row p-4">
 
             <!-- ! Contenedor de gráfico de usuarios -->
             <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
                     <h2 class="card-title text-lg font-black text-neutral">Roles de usuario</h2>
-                    <VueApexCharts type="donut" height="230" :options="roleOptions" :series="roleSeries" />
+                    <VueApexCharts type="donut" height="215" :options="roleOptions" :series="roleSeries" />
                 </div>
             </div>
 
@@ -200,7 +211,7 @@
             <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
                     <h2 class="card-title text-lg font-black text-neutral">Estatus de proyectos</h2>
-                    <VueApexCharts type="donut" height="230" :options="projectOptions" :series="projectSeries" />
+                    <VueApexCharts type="donut" height="215" :options="projectOptions" :series="projectSeries" />
                 </div>
             </div>
 
@@ -208,7 +219,7 @@
             <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
                     <h2 class="card-title text-lg font-black text-neutral">Estatus de actividades</h2>
-                    <VueApexCharts type="donut" height="230" :options="activitiesOptions" :series="activitiesSeries" />
+                    <VueApexCharts type="donut" height="215" :options="activitiesOptions" :series="activitiesSeries" />
                 </div>
             </div>
         </div>
@@ -217,7 +228,7 @@
 
 <script setup>
 import { computed } from 'vue';
-import { PhUser, PhBuildingOffice, PhKanban, PhHandshake, PhUsersThree, PhClipboardText, PhCircle, PhArrowSquareOut } from '@phosphor-icons/vue';
+import { PhUser, PhBuildingOffice, PhKanban, PhHandshake, PhUsersThree, PhClipboardText, PhCircle, PhArrowSquareOut, PhX } from '@phosphor-icons/vue';
 import IconBox from './IconBox.vue';
 import { Link } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
@@ -233,7 +244,8 @@ const props = defineProps({
     userName: String,
     stats: Object,
     roleStats: Object,
-    projectStats: Object
+    projectStats: Object,
+    recentActivity: Object
 })
 
 // * obtener fecha actual
@@ -245,6 +257,17 @@ const nowDate = computed( () => {
         year: 'numeric'
     }).format(new Date());
 })
+
+function formatDateTime(value) {
+    if (!value) return ''
+
+    return new Date(value).toLocaleString('es-MX', {
+        day: '2-digit',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+    })
+}
 
 // ! Actividades
 
@@ -266,13 +289,23 @@ const activitiesOptions = {
         'En revisión',
         'Completadas'
     ],
+    plotOptions: {
+        pie: {
+            borderRadius: 3,
+            spacing: 5,
+            donut: {
+                size: '62%',
+            },
+        },
+    },
+    stroke: { width: 0, },
     colors: [
-        '#118ab2',
-        '#ffd166',
-        '#ef476f',
-        '#06d6a0'
+        '#3B82F6',
+        '#10B981',
+        '#F59E0B',
+        '#F43F5E'
     ],
-    legend: { position: 'bottom' },
+    legend: { position: 'right' },
     noData: { text: 'No hay datos disponibles' }
 }
 
@@ -296,11 +329,21 @@ const roleSeries = computed(() =>
 const roleOptions = {
     chart: { id: 'usuarios-rol', toolbar: { show: false } },
     labels: roleOrder.map(r => roleLabels[r]),
-    colors: [ '#118ab2',
-        '#ffd166',
-        '#ef476f',
-        '#06d6a0'],
-    legend: { position: 'bottom' },
+    plotOptions: {
+        pie: {
+            borderRadius: 3,
+            spacing: 5,
+            donut: {
+                size: '62%',
+            },
+        },
+    },
+    colors: [ '#3B82F6',
+        '#10B981',
+        '#F59E0B',
+        '#F43F5E'],
+    legend: { position: 'right' },
+    stroke: { width: 0, },
     noData: { text: 'No hay datos disponibles' },
 }
 
@@ -323,12 +366,22 @@ const projectOptions = {
         'Completados'
     ],
     colors: [
-        '#118ab2',
-        '#ffd166',
-        '#ef476f',
-        '#06d6a0'
+        '#3B82F6',
+        '#10B981',
+        '#F59E0B',
+        '#F43F5E'
     ],
-    legend: { position: 'bottom' },
+    legend: { position: 'right' },
+    plotOptions: {
+        pie: {
+            borderRadius: 3,
+            spacing: 5,
+            donut: {
+                size: '62%',
+            },
+        },
+    },
+    stroke: { width: 0, },
     noData: { text: 'No hay datos disponibles' }
 }
 </script>
