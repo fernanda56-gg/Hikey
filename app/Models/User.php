@@ -141,6 +141,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return LogOptions::defaults()
         ->logOnly(['name', 'last_name', 'email'])
-        ->logOnlyDirty();
+        ->logOnlyDirty()
+        ->dontLogEmptyChanges();
     }
 }

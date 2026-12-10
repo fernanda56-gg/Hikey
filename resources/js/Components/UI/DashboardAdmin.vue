@@ -177,48 +177,65 @@
             </div>
         </div>
 
-        <!-- ? Contenedor de actividades recientes -->
-        <div class="">
-            <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
-                <div class="card-body">
-                    <h2 class="card-title text-lg font-black text-neutral">Actividades recientes</h2>
-                    <ul class="space-y-2">
-                        <li v-for="(item, i) in recentActivity" :key="i" class="flex justify-between gap-2 text-sm">
-                            <span>{{ item.text }}</span>
-                            <time class="text-xs text-slate-400">{{ formatDateTime(item.at) }}</time>
-                        </li>
-                    </ul>
-                    <div v-if="!recentActivity?.length" class="flex items-center justify-start gap-1 text-zinc-400/60">
-                        <PhX class="size-5" />
-                        <span class="font-semibold text-base">Sin actividad reciente.</span>
+        <!-- * Contenedor de gráficas -->
+        <div class="flex items-center justify-center gap-8 flex-col md:flex-row p-4">
+
+            <!-- ? Contenedor de actividades recientes -->
+            <div class="flex items-center md:px-4 px-0">
+                <div
+                    class="card md:w-96 w-86 max-w-3xl overflow-y-auto h-100 scrollbar-thin scroll-smooth bg-base-200 card-xs md:card-sm shadow-sm">
+                    <div class="card-body">
+                        <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades recientes</h2>
+
+                        <ul class="space-y-4">
+                            <li v-for="(item, i) in recentActivity" :key="i"
+                                :class="item.color"
+                                class="flex flex-col gap-1 rounded-lg border border-base-300 bg-base-100 shadow-sm p-3">
+                                <div class="flex items-center justify-start gap-1.5">
+                                    <div :class="item.color"
+                                        class="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl">
+                                        <component :is="getActivityIcon(item.icon)" class="size-4" weight="bold" />
+                                    </div>
+                                    <span class="text-sm font-light text-neutral">
+                                        {{ item.text }}
+                                    </span>
+                                </div>
+
+                                <time class="text-xs text-zinc-400">
+                                    {{ formatDateTime(item.at) }}
+                                </time>
+                            </li>
+                        </ul>
+
+                        <div v-if="!recentActivity?.length"
+                            class="flex items-center justify-start gap-1 text-zinc-400/60">
+                            <PhX class="size-5" />
+                            <span class="font-semibold text-base">Sin actividad reciente.</span>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-
-        <!-- * Contenedor de gráficas -->
-        <div class="flex items-center justify-center gap-4 flex-col md:flex-row p-4">
 
             <!-- ! Contenedor de gráfico de usuarios -->
-            <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
+            <div class="card md:w-96 w-86 bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
-                    <h2 class="card-title text-lg font-black text-neutral">Roles de usuario</h2>
+                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Roles de usuario</h2>
                     <VueApexCharts type="donut" height="215" :options="roleOptions" :series="roleSeries" />
                 </div>
             </div>
 
             <!-- ! Contenedor de gráfico de proyectos -->
-            <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
+            <div class="card md:w-96 w-86 bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
-                    <h2 class="card-title text-lg font-black text-neutral">Estatus de proyectos</h2>
+                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Estatus de proyectos</h2>
                     <VueApexCharts type="donut" height="215" :options="projectOptions" :series="projectSeries" />
                 </div>
             </div>
 
             <!-- ! Contenedor de gráfico de actividades -->
-            <div class="card w-96 bg-base-200 card-xs md:card-sm shadow-sm">
+            <div class="card md:w-96 w-86 bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
-                    <h2 class="card-title text-lg font-black text-neutral">Estatus de actividades</h2>
+                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Estatus de actividades</h2>
                     <VueApexCharts type="donut" height="215" :options="activitiesOptions" :series="activitiesSeries" />
                 </div>
             </div>
@@ -228,7 +245,7 @@
 
 <script setup>
 import { computed } from 'vue';
-import { PhUser, PhBuildingOffice, PhKanban, PhHandshake, PhUsersThree, PhClipboardText, PhCircle, PhArrowSquareOut, PhX } from '@phosphor-icons/vue';
+import { PhUser, PhBuildingOffice, PhKanban, PhHandshake, PhUsersThree, PhClipboardText, PhCircle, PhArrowSquareOut, PhX, PhPlus, PhPencilSimple, PhTrash, PhFileText } from '@phosphor-icons/vue';
 import IconBox from './IconBox.vue';
 import { Link } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
@@ -262,7 +279,7 @@ function formatDateTime(value) {
     if (!value) return ''
 
     return new Date(value).toLocaleString('es-MX', {
-        day: '2-digit',
+        day: 'numeric',
         month: 'short',
         hour: '2-digit',
         minute: '2-digit',
@@ -383,5 +400,16 @@ const projectOptions = {
     },
     stroke: { width: 0, },
     noData: { text: 'No hay datos disponibles' }
+}
+
+const activityIcons = {
+    'PhPlus': PhPlus,
+    'PhPencilSimple': PhPencilSimple,
+    'PhTrash': PhTrash,
+    'PhFileText': PhFileText,
+}
+
+const getActivityIcon = (icon) => {
+    return activityIcons[icon]
 }
 </script>

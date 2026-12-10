@@ -94,7 +94,7 @@ class AuthController extends Controller
         ->take(10)
         ->get()
         ->map(fn ($log) => [
-            'text' => ($log->causer?->name ?? 'Sistema') . ', ' . match ($log->description) {
+            'text' => ($log->causer?->name  ?? 'Sistema') . ', ' . match ($log->description) {
                 'created' => 'creó',
                 'updated' => 'editó',
                 'deleted' => 'eliminó',
@@ -107,6 +107,21 @@ class AuthController extends Controller
             'Team' => 'el equipo',
             default => 'un registro',
             } . ' ' . ($log->subject?->name ?? ''),
+
+            'icon' => match ($log->description) {
+            'created' => 'PhPlus',
+            'updated' => 'PhPencilSimple',
+            'deleted' => 'PhTrash',
+            default => 'PhFileText',
+            },
+
+            'color' => match ($log->description) {
+            'created' => 'text-success badge-soft badge-success',
+            'updated' => 'text-info badge-soft badge-info',
+            'deleted' => 'text-error badge-soft badge-error',
+            default => 'text-zinc-500 badge-ghost',
+            },
+
             'at' => $log->created_at,
         ]);
 
