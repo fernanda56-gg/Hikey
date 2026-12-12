@@ -9,7 +9,9 @@
         v-if="hasRole('admin')"/>
 
         <!-- * manager de empresa -->
-        <DashboardManager v-if="hasRole('manager')" />
+        <DashboardManager :userName="userName" :totalUsers="totalUsers" :totalProjects="totalProjects" :totalClients="totalClients" :totalTeams="totalTeams"
+        :totalActivities="totalActivities" :companyId="companyId"
+        v-if="hasRole('manager')" />
 
         <!-- * líder de equipo -->
         <DashboardTeamLeader v-if="hasRole('team-leader')"/>
@@ -43,6 +45,7 @@ defineProps({
     stats: Object,
     roleStats: Object,
     projectStats: Object,
-    recentActivity: Object
+    recentActivity: Object,
+    companyId: Object
 })
 </script>

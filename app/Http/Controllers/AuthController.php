@@ -48,6 +48,24 @@ class AuthController extends Controller
     /* Muestra la info de módulos del sistema */
     public function show(Request $request) {
 
+    $user = $request->user(); // ? Se obtiene el rol del usuario
+
+    // ? Se declaran las variables antes de que tomen valor dependiendo el rol del user
+    $totalUsers = 0;
+    $totalCompanies = 0;
+    $totalProjects = 0;
+    $totalClients = 0;
+    $totalTeams = 0;
+    $totalActivities = 0;
+
+    $userByRole = collect();
+    $activitiesByStatus = collect();
+    $projectsByStatus = collect();
+    $recentActivity = collect();
+
+    // ! El admin tiene el conteo total de todos los módulos
+    if ($user->hasRole('admin')) {
+
         // ? Conteo de usuarios
         $totalUsers = User::withTrashed()->count();
 
@@ -125,7 +143,39 @@ class AuthController extends Controller
             'at' => $log->created_at,
         ]);
 
+        }
+
+        // ! El manager solo puede acceder a los conteos de su empresa
+        if ($user->hasRole('manager')) {
+            $companyId = $user->companies()->pluck('companies.id'); // id de empresa
+
+            // ? Conteo de usuarios
+            $totalUsers = User::whereHas('companies', function ($query) use ($companyId) {
+                $query->whereIn('companies.id', $companyId);
+            })->count();
+
+            // ? Conteo de proyectos
+            $totalProjects = Project::whereHas('company', function ($query) use ($companyId) {
+                $query->whereIn('companies.id', $companyId);
+            })->count();
+
+            // ? Conteo de clientes
+            $totalClients = Client::whereHas('company', function ($query) use ($companyId) {
+                $query->whereIn('companies.id', $companyId);
+            })->count();
+
+            // ? Conteo de equipos
+            $totalTeams = Project::where('company_id', $companyId)
+                ->has('users')
+                ->count();
+
+            $totalActivities = Activity::whereHas('project', function ($query) use ($companyId) {
+                $query->where('company_id', $companyId);
+            })->count();
+            }
+
         return inertia('Home/HomePage', [
+            'companyId' => $companyId,
             'totalUsers' => $totalUsers,
             'totalCompanies' => $totalCompanies,
             'totalProjects' => $totalProjects,
