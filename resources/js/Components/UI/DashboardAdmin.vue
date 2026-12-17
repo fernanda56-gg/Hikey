@@ -187,7 +187,7 @@
                     <div class="card-body">
                         <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades recientes</h2>
 
-                        <ul class="space-y-4">
+                        <ul class="space-y-4 mt-3">
                             <li v-for="(item, i) in recentActivity" :key="i"
                                 :class="item.color"
                                 class="flex flex-col gap-1 rounded-lg border border-base-300 bg-base-100 shadow-sm p-3">
@@ -275,6 +275,7 @@ const nowDate = computed( () => {
     }).format(new Date());
 })
 
+// * estilos y fechas para el contenedor de log reciente
 function formatDateTime(value) {
     if (!value) return ''
 
@@ -284,6 +285,17 @@ function formatDateTime(value) {
         hour: '2-digit',
         minute: '2-digit',
     })
+}
+
+const activityIcons = {
+    'PhPlus': PhPlus,
+    'PhPencilSimple': PhPencilSimple,
+    'PhTrash': PhTrash,
+    'PhFileText': PhFileText,
+}
+
+const getActivityIcon = (icon) => {
+    return activityIcons[icon]
 }
 
 // ! Actividades
@@ -400,16 +412,5 @@ const projectOptions = {
     },
     stroke: { width: 0, },
     noData: { text: 'No hay datos disponibles' }
-}
-
-const activityIcons = {
-    'PhPlus': PhPlus,
-    'PhPencilSimple': PhPencilSimple,
-    'PhTrash': PhTrash,
-    'PhFileText': PhFileText,
-}
-
-const getActivityIcon = (icon) => {
-    return activityIcons[icon]
 }
 </script>

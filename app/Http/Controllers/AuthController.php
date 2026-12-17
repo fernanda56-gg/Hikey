@@ -57,10 +57,12 @@ class AuthController extends Controller
     $totalClients = 0;
     $totalTeams = 0;
     $totalActivities = 0;
+    $companyId = 0;
 
     $userByRole = collect();
     $activitiesByStatus = collect();
     $projectsByStatus = collect();
+    $activityStats = collect();
     $recentActivity = collect();
 
     // ! El admin tiene el conteo total de todos los módulos
@@ -86,62 +88,62 @@ class AuthController extends Controller
         // ? Conteo de actividades
         $totalActivities = Activity::withoutTrashed()->count();
 
-        // * Conteo para graficos
+            // * Conteo para graficos
 
-        // ? Usuarios por rol
-        $userByRole = $request->user()->hasRole('admin')
-        ? Role::withCount('users')->pluck('users_count', 'name')
-        : null;
+            // ? Usuarios por rol
+            $userByRole = $request->user()->hasRole('admin')
+                ? Role::withCount('users')->pluck('users_count', 'name')
+                : null;
 
-        // ? Actividades por estatus
-        $activitiesByStatus = Activity::query()
-        ->selectRaw('status, COUNT(*) as total')
-        ->groupBy('status')
-        ->pluck('total', 'status');
+            // ? Actividades por estatus
+            $activitiesByStatus = Activity::query()
+                ->selectRaw('status, COUNT(*) as total')
+                ->groupBy('status')
+                ->pluck('total', 'status');
 
 
-        // ? Proyectos por estatus
-        $projectsByStatus = Project::query()
-        ->selectRaw('status, COUNT(*) as total')
-        ->groupBy('status')
-        ->pluck('total', 'status');
+            // ? Proyectos por estatus
+            $projectsByStatus = Project::query()
+                ->selectRaw('status, COUNT(*) as total')
+                ->groupBy('status')
+                ->pluck('total', 'status');
 
-        //* Info de actividad reciente en el sistema
-        $recentActivity = ActivityLog::with('causer')
-        ->latest()
-        ->take(10)
-        ->get()
-        ->map(fn ($log) => [
-            'text' => ($log->causer?->name  ?? 'Sistema') . ', ' . match ($log->description) {
-                'created' => 'creó',
-                'updated' => 'editó',
-                'deleted' => 'eliminó',
-            default => $log->description,
-        } . ' ' . match (class_basename($log->subject_type)) {
-            'Project' => 'el proyecto',
-            'Activity' => 'la actividad',
-            'Company' => 'la empresa',
-            'Client' => 'el cliente',
-            'Team' => 'el equipo',
-            default => 'un registro',
-            } . ' ' . ($log->subject?->name ?? ''),
+            //* Info de actividad reciente en el sistema
+            $recentActivity = ActivityLog::with('causer')
+                ->latest()
+                ->take(10)
+                ->get()
+                ->map(fn($log) => [
+                    'text' => ($log->causer?->name  ?? 'Sistema') . ', ' . match ($log->description) {
+                        'created' => 'creó',
+                        'updated' => 'editó',
+                        'deleted' => 'eliminó',
+                        default => $log->description,
+                    } . ' ' . match (class_basename($log->subject_type)) {
+                        'Project' => 'el proyecto',
+                        'Activity' => 'la actividad',
+                        'Company' => 'la empresa',
+                        'Client' => 'el cliente',
+                        'Team' => 'el equipo',
+                        default => 'un registro',
+                    } . ' ' . ($log->subject?->name ?? ''),
 
-            'icon' => match ($log->description) {
-            'created' => 'PhPlus',
-            'updated' => 'PhPencilSimple',
-            'deleted' => 'PhTrash',
-            default => 'PhFileText',
-            },
+                    'icon' => match ($log->description) {
+                        'created' => 'PhPlus',
+                        'updated' => 'PhPencilSimple',
+                        'deleted' => 'PhTrash',
+                        default => 'PhFileText',
+                    },
 
-            'color' => match ($log->description) {
-            'created' => 'text-success badge-soft badge-success',
-            'updated' => 'text-info badge-soft badge-info',
-            'deleted' => 'text-error badge-soft badge-error',
-            default => 'text-zinc-500 badge-ghost',
-            },
+                    'color' => match ($log->description) {
+                        'created' => 'text-success badge-soft badge-success',
+                        'updated' => 'text-info badge-soft badge-info',
+                        'deleted' => 'text-error badge-soft badge-error',
+                        default => 'text-zinc-500 badge-ghost',
+                    },
 
-            'at' => $log->created_at,
-        ]);
+                    'at' => $log->created_at,
+                ]);
 
         }
 
@@ -169,9 +171,75 @@ class AuthController extends Controller
                 ->has('users')
                 ->count();
 
+            // ? Conteo de actividades
             $totalActivities = Activity::whereHas('project', function ($query) use ($companyId) {
                 $query->where('company_id', $companyId);
             })->count();
+
+            // ? Proyectos por estatus
+            $projectsByStatus = Project::query()
+                ->where('company_id', $companyId)
+                ->selectRaw('status, COUNT(*) as total')
+                ->groupBy('status')
+                ->pluck('total', 'status');
+
+            // ? Actividades por estatus
+            $activitiesByStatus = Activity::whereHas('project', function ($query) use ($companyId) {
+                $query->where('company_id', $companyId);
+                })->selectRaw('status, COUNT(*) as total')
+                ->groupBy('status')
+                ->pluck('total', 'status');
+
+            // ? Actividades a tiempo vs atrasadas
+            $activityStats = [
+                'on_time' => Activity::whereDate('due_date', '>=', now())
+                    ->where('status', '!=', 'Completado')
+                    ->count(),
+
+                'late' => Activity::whereDate('due_date', '<', now())
+                    ->where('status', '!=', 'Completado')
+                    ->count(),
+            ];
+
+            // * Info de la actividad reciente en la empresa del user
+            $recentActivity = ActivityLog::with(['causer', 'subject'])
+                ->whereHasMorph('causer', [User::class], function ($q) use ($companyId) {
+                    $q->whereHas('companies', fn($c) => $c->whereIn('companies.id', $companyId));
+                })
+                ->latest()
+                ->take(10)
+                ->get()
+                ->map(fn($log) => [
+                    'text' => ($log->causer?->name  ?? 'Sistema') . ', ' . match ($log->description) {
+                        'created' => 'creó',
+                        'updated' => 'editó',
+                        'deleted' => 'eliminó',
+                        default => $log->description,
+                    } . ' ' . match (class_basename($log->subject_type)) {
+                        'Project' => 'el proyecto',
+                        'Activity' => 'la actividad',
+                        'Company' => 'la empresa',
+                        'Client' => 'el cliente',
+                        'Team' => 'el equipo',
+                        default => 'un registro',
+                    } . ' ' . ($log->subject?->name ?? ''),
+
+                    'icon' => match ($log->description) {
+                        'created' => 'PhPlus',
+                        'updated' => 'PhPencilSimple',
+                        'deleted' => 'PhTrash',
+                        default => 'PhFileText',
+                    },
+
+                    'color' => match ($log->description) {
+                        'created' => 'text-success badge-soft badge-success',
+                        'updated' => 'text-info badge-soft badge-info',
+                        'deleted' => 'text-error badge-soft badge-error',
+                        default => 'text-zinc-500 badge-ghost',
+                    },
+
+                    'at' => $log->created_at,
+                ]);
             }
 
         return inertia('Home/HomePage', [
@@ -200,6 +268,7 @@ class AuthController extends Controller
                 'progreso' => $projectsByStatus['En progreso'] ?? 0,
                 'completado' => $projectsByStatus['Completado'] ?? 0
             ],
+            'activityStats' => $activityStats,
             'recentActivity' => $recentActivity
         ]);
     }

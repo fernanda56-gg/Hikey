@@ -10,7 +10,7 @@
 
         <!-- * manager de empresa -->
         <DashboardManager :userName="userName" :totalUsers="totalUsers" :totalProjects="totalProjects" :totalClients="totalClients" :totalTeams="totalTeams"
-        :totalActivities="totalActivities" :companyId="companyId"
+        :totalActivities="totalActivities" :companyId="companyId" :projectStats="projectStats" :stats="stats" :activityStats="activityStats" :recentActivity="recentActivity"
         v-if="hasRole('manager')" />
 
         <!-- * líder de equipo -->
@@ -46,6 +46,7 @@ defineProps({
     roleStats: Object,
     projectStats: Object,
     recentActivity: Object,
+    activityStats: Object,
     companyId: Object
 })
 </script>
