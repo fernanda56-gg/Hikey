@@ -79,6 +79,54 @@
             <div class="card md:w-96 w-86 max-w-3xl overflow-y-auto h-80 scrollbar-thin scroll-smooth bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
                     <h2 class="card-title md:text-xl text-lg font-black text-neutral">Pendientes de revisión</h2>
+
+                    <!-- * Cuando si hay actividades para revisar -->
+                    <ul class="space-y-4 mt-3">
+                        <li v-for="activity in activitiesToReview" :key="activity.id"
+                            class="flex flex-col gap-1 rounded-lg border border-base-300 bg-base-100 shadow-sm p-3">
+
+                            <div class="flex items-start justify-start gap-2">
+
+                                <!-- ! Nombre de la actividad -->
+                                <IconBox color="purple">
+                                    <PhTestTube class="size-5" />
+                                </IconBox>
+                                <div class="flex flex-col gap-1">
+                                    <span class="font-semibold text-neutral text-sm">
+                                        {{ activity.name }}
+                                    </span>
+
+                                    <!-- ! Prioridad de la actividad -->
+                                    <span class="text-xs flex gap-1 font-semibold" :class="[
+                                        activity.priority === 'Baja' ? 'text-[#0496ff]' :
+                                            activity.priority === 'Media' ? 'text-[#ffc700]' :
+                                                activity.priority === 'Alta' ? 'text-[#ff4800]' :
+                                                    'text-error'
+                                    ]">
+                                        <PhFlagBanner class="size-4" weight="bold" />
+                                        {{ activity.priority }}
+                                    </span>
+                                </div>
+
+
+                                <!-- ! Link de la actividad -->
+                                <div class="flex justify-end ml-auto">
+                                    <Link :href="route('activities-board.show', { project: activity.project_id })">
+                                        <PhArrowSquareOut class="text-neutral size-4 hover:text-zinc-500 duration-200"
+                                            weight="bold" />
+                                    </Link>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+
+
+                    <!-- * Cuando aún no hay actividades por revisar -->
+                    <div v-if="!activitiesToReview.length"
+                    class="flex items-center justify-center min-h-full gap-1 text-zinc-400/60">
+                        <PhXCircle class="size-6" weight="bold" />
+                        <span class="font-semibold text-base">Aún no hay actividades para revisión.</span>
+                    </div>
                 </div>
             </div>
 
@@ -92,7 +140,68 @@
             <!-- ! Contenedor de actividades disponibles -->
             <div class="card md:w-96 w-86 max-w-3xl overflow-y-auto h-60 scrollbar-thin scroll-smooth bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
-                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades vencidas y por vencer</h2>
+                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades disponibles</h2>
+
+                    <!-- * Cuando si hay actividades disponibles -->
+                    <ul class="space-y-4 mt-3">
+                        <li v-for="activity in activitiesAvailable" :key="activity.id"
+                            class="flex flex-col gap-1 rounded-lg border border-base-300 bg-base-100 shadow-sm p-3">
+
+                            <div class="flex items-start justify-start gap-2">
+
+                                <!-- ! Nombre de la actividad -->
+                                <IconBox color="pink">
+                                    <PhClipboardText class="size-5" />
+                                </IconBox>
+                                <div class="flex flex-col gap-1">
+                                    <span class="font-semibold text-neutral text-sm">
+                                        {{ activity.name }}
+                                    </span>
+
+                                    <div class="flex items-center gap-2">
+
+                                        <!-- ! Prioridad de la actividad -->
+                                        <span class="text-xs flex gap-1 font-semibold" :class="[
+                                            activity.priority === 'Baja' ? 'text-[#0496ff]' :
+                                                activity.priority === 'Media' ? 'text-[#ffc700]' :
+                                                    activity.priority === 'Alta' ? 'text-[#ff4800]' :
+                                                        'text-error'
+                                        ]">
+                                            <PhFlagBanner class="size-4" weight="bold" />
+                                            {{ activity.priority }}
+                                        </span>
+
+                                        <!-- ! Status de actividad -->
+                                        <span class="text-xs flex items-center gap-1 font-semibold" :class="[
+                                            activity.status === 'Disponible' ? 'text-info' :
+                                                activity.status === 'En progreso' ? 'text-warning' :
+                                                    activity.status === 'Revision' ? 'text-indigo-600' :
+                                                        'text-success'
+                                        ]">
+                                            <PhCircle class="size-3" weight="duotone" />
+                                            {{ activity.status }}
+                                        </span>
+                                    </div>
+                                </div>
+
+
+                                <!-- ! Link de la actividad -->
+                                <div class="flex justify-end ml-auto">
+                                    <Link :href="route('activities-board.show', { project: activity.project_id })">
+                                        <PhArrowSquareOut class="text-neutral size-4 hover:text-zinc-500 duration-200"
+                                            weight="bold" />
+                                    </Link>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <!-- * Cuando no hay actividades disponibles -->
+                    <div v-if="!activitiesAvailable.length"
+                    class="flex items-center justify-center min-h-full gap-1 text-zinc-400/60">
+                        <PhXCircle class="size-6" weight="bold" />
+                        <span class="font-semibold text-base">Aún no hay actividades para disponibles.</span>
+                    </div>
                 </div>
             </div>
         </div>
@@ -112,13 +221,16 @@
 
 <script setup>
 import { computed } from 'vue';
-import { PhXCircle, PhArrowSquareOut, PhCode, PhChartLineUp, PhPerson, PhCoins, PhGearSix, PhLightbulbFilament } from '@phosphor-icons/vue';
+import { PhXCircle, PhArrowSquareOut, PhCode, PhChartLineUp, PhPerson, PhCoins, PhGearSix, PhLightbulbFilament, PhTestTube, PhFlagBanner, PhClipboardText, PhCircle } from '@phosphor-icons/vue';
 import { Link } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
+import IconBox from './IconBox.vue';
 
 const props = defineProps({
     userName: String,
-    myProjects: Array
+    myProjects: Array,
+    activitiesToReview: Array,
+    activitiesAvailable: Array
 })
 
 // * obtener fecha actual

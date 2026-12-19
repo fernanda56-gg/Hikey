@@ -268,6 +268,30 @@ class AuthController extends Controller
                         ? round($p->completed_count / $p->activity_count * 100)
                         : 0,
                 ]);
+
+            // ? Conteo de actividades a revisar
+            $activitiesToReview = Activity::whereIn('project_id', $projectIds)
+            ->where('status', 'Revision')
+            ->get()
+            ->map(fn($a) => [
+                'id' => $a->id,
+                'name' => $a->name,
+                'priority' => $a->priority,
+                'status' => $a->status,
+                'project_id' => $a->project_id
+            ]);
+
+            // ? Conteo de actividades disponibles (sin responsable)
+            $activitiesAvailable = Activity::whereIn('project_id', $projectIds)
+            ->whereDoesntHave('users')
+            ->get()
+            ->map(fn($a) => [
+                'id' => $a->id,
+                'name' => $a->name,
+                'priority' => $a->priority,
+                'status' => $a->status,
+                'project_id' => $a->project_id
+            ]);
         }
 
         return inertia('Home/HomePage', [
@@ -298,6 +322,8 @@ class AuthController extends Controller
             ],
             'activityStats' => $activityStats,
             'myProjects' => $myProjects,
+            'activitiesToReview' => $activitiesToReview,
+            'activitiesAvailable' => $activitiesAvailable,
             'recentActivity' => $recentActivity
         ]);
     }

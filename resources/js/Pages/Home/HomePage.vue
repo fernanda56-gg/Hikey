@@ -14,7 +14,7 @@
         v-if="hasRole('manager')" />
 
         <!-- * líder de equipo -->
-        <DashboardTeamLeader :userName="userName" :myProjects="myProjects"
+        <DashboardTeamLeader :userName="userName" :myProjects="myProjects" :activitiesToReview="activitiesToReview" :activitiesAvailable="activitiesAvailable"
         v-if="hasRole('team-leader')"/>
 
         <!-- * usuario regular -->
@@ -49,6 +49,8 @@ defineProps({
     recentActivity: Object,
     activityStats: Object,
     companyId: Object,
-    myProjects: Array
+    myProjects: Array,
+    activitiesToReview: Array,
+    activitiesAvailable: Array
 })
 </script>
