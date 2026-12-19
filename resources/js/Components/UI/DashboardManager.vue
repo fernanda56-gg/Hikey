@@ -158,6 +158,7 @@
                     <div class="card-body">
                         <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades recientes</h2>
 
+                        <!-- * Cuando existen logs -->
                         <ul class="space-y-4 mt-3">
                             <li v-for="(item, i) in recentActivity" :key="i"
                                 :class="item.color"
@@ -178,6 +179,7 @@
                             </li>
                         </ul>
 
+                        <!-- * Cuando aún no hay logs en el sistema -->
                         <div v-if="!recentActivity?.length"
                             class="flex items-center justify-center min-h-full gap-1 text-zinc-400/60">
                             <PhXCircle class="size-6" weight="bold" />

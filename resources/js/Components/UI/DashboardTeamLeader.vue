@@ -1,3 +1,144 @@
 <template>
-    dashboard de lider de equipo
+    <!-- * Contenedor principal -->
+    <div class="bg-cross-pattern min-h-screen"> <!-- //? Diseño de puntos de fondo de dashboard -->
+
+        <!-- * Mensaje de bienvenida al usuario -->
+        <div class="flex items-start justify-center flex-col gap-1.5 p-4 md:px-16">
+            <span class="text-2xl text-neutral font-black">¡Qué bueno tenerte de vuelta, {{ userName }}!</span>
+            <span class="text-xs text-neutral font-semibold">{{ nowDate }}</span>
+        </div>
+
+        <!-- ! Contenedor de cards -->
+        <div class="flex items-start justify-center gap-8 flex-col md:flex-row p-4">
+
+            <!-- ! Contenedor de proyectos del team leader -->
+            <div class="card md:w-96 w-86 max-w-3xl overflow-y-auto h-100 scrollbar-thin scroll-smooth bg-base-200 card-xs md:card-sm shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Mis proyectos</h2>
+
+                    <!-- * Cuando ya tiene el team leader proyectos asignados -->
+                    <ul class="space-y-4 mt-3">
+                        <li v-for="project in myProjects" :key="project.id"
+                        class="flex flex-col gap-1 rounded-lg border border-base-300 bg-base-100 shadow-sm p-3"
+                        >
+                            <!-- ! Titulo y link de proyecto -->
+                            <div class="flex items-start justify-between gap-1.5">
+                                <h2 class="text-neutral font-semibold text-lg">
+                                    {{ project.name }}
+                                </h2>
+
+                                <Link :href="route('projects.show', {project: project.id})">
+                                    <PhArrowSquareOut class="text-neutral size-4 hover:text-zinc-500 duration-200" weight="bold"/>
+                                </Link>
+                            </div>
+
+                            <!-- ! Status, area y porcentaje de completado -->
+                            <div class="flex items-center w-full">
+                                <div class="flex items-center gap-2">
+                                    <span :class="[
+                                        project.status === 'Pendiente' ? 'badge badge-soft badge-error badge-sm rounded-lg' :
+                                            project.status === 'En progreso' ? 'badge badge-soft badge-warning badge-sm rounded-lg' :
+                                                'badge badge-soft badge-success badge-sm rounded-lg'
+                                    ]">{{ project.status }}</span>
+
+                                    <span class="flex items-center justify-start gap-1 text-xs font-semibold"
+                                        :class="[
+                                            project.area === 'Desarrollo' ? 'text-[#0496ff]':
+                                            project.area === 'Marketing' ? 'text-[#f2b705]':
+                                            project.area === 'Recursos Humanos' ? 'text-[#ff65b3]':
+                                            project.area === 'Finanzas' ? 'text-[#52b788]':
+                                            project.area === 'Producción' ? 'text-[#f26419]':
+                                            'text-[#9a8f97]'
+                                        ]"
+                                    >
+                                        <component :is="areaIcons[project.area]" class="size-4" />
+                                        {{ project.area }}
+                                    </span>
+                                </div>
+
+                                <div class="flex items-center ml-auto">
+                                    <span class="badge badge-ghost badge-sm font-semibold text-neutral">
+                                        {{ project.progress }} %
+                                    </span>
+                                </div>
+                            </div>
+
+                    </li>
+                    </ul>
+
+                    <!-- * Cuando aún no hay proyectos -->
+                    <div v-if="!myProjects.length"
+                    class="flex items-center justify-center min-h-full gap-1 text-zinc-400/60">
+                            <PhXCircle class="size-6" weight="bold" />
+                            <span class="font-semibold text-base">No lideras ningún proyecto.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ! Contenedor de actividades pendientes a revisión -->
+            <div class="card md:w-96 w-86 max-w-3xl overflow-y-auto h-80 scrollbar-thin scroll-smooth bg-base-200 card-xs md:card-sm shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Pendientes de revisión</h2>
+                </div>
+            </div>
+
+            <!-- ! Contenedor de actividades vencidas y por vencer -->
+            <div class="card md:w-96 w-86 max-w-3xl overflow-y-auto h-90 scrollbar-thin scroll-smooth bg-base-200 card-xs md:card-sm shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades vencidas y por vencer</h2>
+                </div>
+            </div>
+
+            <!-- ! Contenedor de actividades disponibles -->
+            <div class="card md:w-96 w-86 max-w-3xl overflow-y-auto h-60 scrollbar-thin scroll-smooth bg-base-200 card-xs md:card-sm shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades vencidas y por vencer</h2>
+                </div>
+            </div>
+        </div>
+
+        <!-- ? Contenedor de gráficas -->
+        <div class="flex items-center justify-center gap-8 flex-col md:flex-row p-4">
+
+            <!-- ! Contenedor de actividad reciente -->
+            <!-- ! Contenedor de carga de miembro -->
+            <!-- TODO: Aún no esta disponible la carga -->
+
+            <!-- ! Gráfica de actividades dividida por status -->
+        </div>
+
+    </div>
 </template>
+
+<script setup>
+import { computed } from 'vue';
+import { PhXCircle, PhArrowSquareOut, PhCode, PhChartLineUp, PhPerson, PhCoins, PhGearSix, PhLightbulbFilament } from '@phosphor-icons/vue';
+import { Link } from '@inertiajs/vue3';
+import { route } from 'ziggy-js';
+
+const props = defineProps({
+    userName: String,
+    myProjects: Array
+})
+
+// * obtener fecha actual
+const nowDate = computed( () => {
+    return new Intl.DateTimeFormat('es-MX', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    }).format(new Date());
+})
+
+const areaIcons = {
+        'Desarrollo': PhCode,
+        'Marketing': PhChartLineUp,
+        'Recursos Humanos': PhPerson,
+        'Finanzas': PhCoins,
+        'Producción': PhGearSix,
+        'Otros': PhLightbulbFilament,
+    }
+</script>
+
+

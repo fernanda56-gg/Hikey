@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Spatie\Permission\Models\Role;
 use Spatie\Activitylog\Models\Activity as ActivityLog;
+use Illuminate\Support\Facades\DB;
 
 class AuthController extends Controller
 {
@@ -186,7 +187,7 @@ class AuthController extends Controller
             // ? Actividades por estatus
             $activitiesByStatus = Activity::whereHas('project', function ($query) use ($companyId) {
                 $query->where('company_id', $companyId);
-                })->selectRaw('status, COUNT(*) as total')
+            })->selectRaw('status, COUNT(*) as total')
                 ->groupBy('status')
                 ->pluck('total', 'status');
 
@@ -240,7 +241,34 @@ class AuthController extends Controller
 
                     'at' => $log->created_at,
                 ]);
-            }
+        }
+
+        // ! El team leader solo puede acceder a los proyectos que le fueron asignados
+        if ($user->hasRole('team-leader')) {
+
+            // ? Se obtiene los proyectos en los que el usuario es líder
+            $projectIds = $user->project_team()
+                ->wherePivot('role', 'Lider')
+                ->pluck('projects.id');
+
+            // ? Conteo de proyectos
+            $myProjects = Project::whereIn('id', $projectIds)
+            ->with(['area:id,name'])
+            ->withCount([
+                'activity',
+                'activity as completed_count' => fn($q) => $q->where('status', 'Completado'),
+            ])
+            ->get()
+            ->map(fn($p) => [
+                    'id'        => $p->id,
+                    'name'      => $p->name,
+                    'status'    => $p->status,
+                    'area'      => $p->area?->name,
+                    'progress'  => $p->activity_count
+                        ? round($p->completed_count / $p->activity_count * 100)
+                        : 0,
+                ]);
+        }
 
         return inertia('Home/HomePage', [
             'companyId' => $companyId,
@@ -269,6 +297,7 @@ class AuthController extends Controller
                 'completado' => $projectsByStatus['Completado'] ?? 0
             ],
             'activityStats' => $activityStats,
+            'myProjects' => $myProjects,
             'recentActivity' => $recentActivity
         ]);
     }
