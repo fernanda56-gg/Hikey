@@ -36,9 +36,9 @@
                             <div class="flex items-center w-full">
                                 <div class="flex items-center gap-2">
                                     <span :class="[
-                                        project.status === 'Pendiente' ? 'badge badge-soft badge-error badge-sm rounded-lg' :
-                                            project.status === 'En progreso' ? 'badge badge-soft badge-warning badge-sm rounded-lg' :
-                                                'badge badge-soft badge-success badge-sm rounded-lg'
+                                        project.status === 'Pendiente' ? 'badge badge-soft badge-error badge-sm rounded-lg font-semibold' :
+                                            project.status === 'En progreso' ? 'badge badge-soft badge-warning badge-sm rounded-lg font-semibold' :
+                                                'badge badge-soft badge-success badge-sm rounded-lg font-semibold'
                                     ]">{{ project.status }}</span>
 
                                     <span class="flex items-center justify-start gap-1 text-xs font-semibold"
@@ -134,7 +134,70 @@
             <div class="card md:w-96 w-86 max-w-3xl overflow-y-auto h-90 scrollbar-thin scroll-smooth bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
                     <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades vencidas y por vencer</h2>
+
+                    <!-- * Cuando si hay actividades próximas a vencer -->
+                    <ul class="space-y-4 mt-3">
+                        <li v-for="activity in dueActivities" :key="activity.id"
+                            class="flex flex-col gap-1 rounded-lg border border-base-300 bg-base-100 shadow-sm p-3">
+
+                            <div class="flex items-start justify-start gap-2">
+
+                                <!-- ! Nombre de la actividad -->
+                                <IconBox color="orange">
+                                    <PhWarning class="size-5" />
+                                </IconBox>
+                                <div class="flex flex-col gap-1">
+                                    <span class="font-semibold text-neutral text-sm">
+                                        {{ activity.name }}
+                                    </span>
+
+                                    <div class="flex items-center gap-2">
+
+                                        <!-- ! Nombre del proyecto -->
+                                        <div class="flex text-xs gap-1 text-neutral">
+                                            <PhKanban class="size-4 text-info" weight="fill" />
+                                            {{ activity.project_name }}
+                                        </div>
+
+                                        <!-- ! Estatus de fecha de vencimiento -->
+                                        <span :class="[
+                                            activity.when === 'Vencida' ? 'badge badge-soft badge-error badge-sm rounded-lg font-semibold' :
+                                            'badge badge-soft badge-warning badge-sm rounded-lg font-semibold'
+                                        ]">{{ activity.when }}</span>
+                                    </div>
+                                </div>
+
+                                <!-- ! Link de la actividad -->
+                                <div class="flex justify-end ml-auto">
+                                    <Link :href="route('activities-board.show', { project: activity.project_id })">
+                                        <PhArrowSquareOut class="text-neutral size-4 hover:text-zinc-500 duration-200"
+                                            weight="bold" />
+                                    </Link>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <!-- * Cuando aún no hay actividades próximas a vencer -->
+                    <div v-if="!dueActivities.length"
+                        class="flex items-center justify-center min-h-full gap-1 text-zinc-400/60">
+                        <PhXCircle class="size-6" weight="bold" />
+                        <span class="font-semibold text-base">No hay actividades próximas a vencer.</span>
+                    </div>
                 </div>
+                <!-- <li v-for="activity in dueActivities" :key="activity.id">
+                    {{ activity.name }}
+                    {{ activity.project_name }}
+
+                    <span class="badge" :class="{
+                        'badge-error': activity.when === 'vencida',
+                        'badge-warning': activity.when === 'hoy',
+                        'badge-info': activity.when === 'mañana',
+                    }">
+                        {{ activity.when }}
+
+                    </span>
+                </li> -->
             </div>
 
             <!-- ! Contenedor de actividades disponibles -->
@@ -172,15 +235,18 @@
                                         </span>
 
                                         <!-- ! Status de actividad -->
-                                        <span class="text-xs flex items-center gap-1 font-semibold" :class="[
-                                            activity.status === 'Disponible' ? 'text-info' :
-                                                activity.status === 'En progreso' ? 'text-warning' :
-                                                    activity.status === 'Revision' ? 'text-indigo-600' :
-                                                        'text-success'
-                                        ]">
-                                            <PhCircle class="size-3" weight="duotone" />
-                                            {{ activity.status }}
-                                        </span>
+                                        <div class="text-xs flex items-center gap-1 font-semibold">
+                                            <span class="status" :class="[
+                                                activity.status === 'Disponible' ? 'status-info' :
+                                                    activity.status === 'En progreso' ? 'status-warning' :
+                                                        activity.status === 'Revision' ? 'status-accent' :
+                                                            'status-success'
+                                            ]">
+
+                                            </span>
+
+                                            <span class="text-neutral">{{ activity.status }}</span>
+                                        </div>
                                     </div>
                                 </div>
 
@@ -221,7 +287,7 @@
 
 <script setup>
 import { computed } from 'vue';
-import { PhXCircle, PhArrowSquareOut, PhCode, PhChartLineUp, PhPerson, PhCoins, PhGearSix, PhLightbulbFilament, PhTestTube, PhFlagBanner, PhClipboardText, PhCircle } from '@phosphor-icons/vue';
+import { PhXCircle, PhArrowSquareOut, PhCode, PhChartLineUp, PhPerson, PhCoins, PhGearSix, PhLightbulbFilament, PhTestTube, PhFlagBanner, PhClipboardText, PhWarning, PhKanban } from '@phosphor-icons/vue';
 import { Link } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
 import IconBox from './IconBox.vue';
@@ -230,7 +296,8 @@ const props = defineProps({
     userName: String,
     myProjects: Array,
     activitiesToReview: Array,
-    activitiesAvailable: Array
+    activitiesAvailable: Array,
+    dueActivities: Array
 })
 
 // * obtener fecha actual

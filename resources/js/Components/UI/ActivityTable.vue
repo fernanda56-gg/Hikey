@@ -607,7 +607,7 @@
 </template>
 
 <script setup>
-import { PhCircle, PhXCircle, PhInfo, PhFlagBannerFold, PhX, PhCalendarDots, PhFunnel, PhFunnelX, PhMagnifyingGlass, PhPencilSimple, PhTrash, PhWarningDiamond, PhPlay, PhTestTube, PhArrowsClockwise, PhChecks, PhPaperclip, PhCheckCircle, PhSwap, PhUserPlus } from '@phosphor-icons/vue';
+import { PhCircle, PhXCircle, PhInfo, PhFlagBannerFold, PhX, PhCalendarDots, PhFunnel, PhFunnelX, PhMagnifyingGlass, PhPencilSimple, PhCalendarSlash, PhTrash, PhWarningDiamond, PhPlay, PhTestTube, PhArrowsClockwise, PhChecks, PhPaperclip, PhCheckCircle, PhSwap, PhUserPlus } from '@phosphor-icons/vue';
 import { computed, ref } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
@@ -676,18 +676,21 @@ function calculateDays(dueDate) {
 
 // * Muestra cuando días faltan para que se vence el plazo de la actividad con texto, badge e icono
 function getDaysText(dueDate, completedAt) {
-    let days = calculateDays(dueDate);
+    if (completedAt) return 'Completada';
+    if (!dueDate) return 'Sin fecha límite';
 
-    if (completedAt) return 'Completada'; // Completada
+    const days = calculateDays(dueDate);
+
     if (days < 0) return `Venció hace ${Math.abs(days)} días`;
-    if (days === 0) return 'Vence hoy'; // Proximo a vencer
-    if (days === 1) return 'Vence mañana'; // Proximo a vencer
-    return `Faltan ${days} días`; // A tiempo
+    if (days === 0) return 'Vence hoy';
+    if (days === 1) return 'Vence mañana';
+    return `Faltan ${days} días`;
 }
 
 function getBadgeClass(dueDate, completedAt) {
     let days = calculateDays(dueDate);
     if (completedAt) return 'flex items-stretch justify-between gap-1 badge badge-sm font-semibold badge-success items-end ml-auto text-white'; // Completada
+    if (!dueDate) return 'flex items-stretch justify-between gap-1 badge badge-sm font-semibold badge-info items-end ml-auto text-white'; // Sin fecha límite
     if (days < 0) return 'flex items-stretch justify-between gap-1 badge badge-sm font-semibold badge-error items-end ml-auto text-white'; // Ya venció
     if (days <= 2) return 'flex items-stretch justify-between gap-1 badge badge-sm font-semibold badge-warning items-end ml-auto text-black'; // Proximo a vencer
     return 'flex items-stretch justify-between gap-1 badge badge-sm font-semibold items-end ml-auto text-black bg-slate-300/50'; // A tiempo
@@ -696,6 +699,7 @@ function getBadgeClass(dueDate, completedAt) {
 function getIcon(dueDate, completedAt) {
     let days = calculateDays(dueDate);
     if (completedAt) return PhCheckCircle; // Completada
+    if (!dueDate) return PhCalendarSlash; // Sin fecha límite
     if (days < 0) return PhX; // Ya venció
     if (days <= 2) return PhWarningDiamond; // Proximo a vencer
     return PhCalendarDots; // A tiempo

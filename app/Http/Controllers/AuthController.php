@@ -13,7 +13,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Validation\ValidationException;
 use Spatie\Permission\Models\Role;
 use Spatie\Activitylog\Models\Activity as ActivityLog;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Carbon;
 
 class AuthController extends Controller
 {
@@ -292,6 +292,29 @@ class AuthController extends Controller
                 'status' => $a->status,
                 'project_id' => $a->project_id
             ]);
+
+            // ? Conteo de actividades vencidas o próximas a vencer
+            $tomorrow = today()->addDay();
+            $dueActivities = Activity::whereIn('project_id', $projectIds)
+                ->whereNotNull('due_date')
+                ->whereDate('due_date', '<=', $tomorrow)
+                ->where('status', '!=', 'Completado')
+                ->with(['project:id,name'])
+                ->get()
+                ->map(function ($a) {
+                    $due = Carbon::parse($a->due_date)->startOfDay();
+
+                    return [
+                        'id'           => $a->id,
+                        'name'         => $a->name,
+                        'status'       => $a->status,
+                        'project_id'   => $a->project_id,
+                        'project_name' => $a->project?->name,
+                        'due_date'     => $a->due_date,
+                        'when'         => $due->lt(today()) ? 'Vencida' : ($due->eq(today()) ? 'Vence hoy' : 'Vence mañana'),
+                    ];
+                });
+
         }
 
         return inertia('Home/HomePage', [
@@ -324,6 +347,7 @@ class AuthController extends Controller
             'myProjects' => $myProjects,
             'activitiesToReview' => $activitiesToReview,
             'activitiesAvailable' => $activitiesAvailable,
+            'dueActivities' => $dueActivities,
             'recentActivity' => $recentActivity
         ]);
     }
