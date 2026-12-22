@@ -315,6 +315,51 @@ class AuthController extends Controller
                     ];
                 });
 
+            // ? Actividades por estatus
+            $activitiesByStatus = Activity::whereIn('project_id', $projectIds)
+                ->selectRaw('status, COUNT(*) as total')
+                ->groupBy('status')
+                ->pluck('total', 'status');
+
+            // * Info de la actividad reciente en la empresa del user
+            $recentActivity = ActivityLog::with(['causer', 'subject'])
+                ->whereHasMorph('causer', [User::class], function ($q) use ($projectIds) {
+                    $q->whereHas('project_team', fn($p) => $p->whereIn('projects.id', $projectIds));
+                })
+                ->latest()
+                ->take(10)
+                ->get()
+                ->map(fn($log) => [
+                    'text' => ($log->causer?->name  ?? 'Sistema') . ', ' . match ($log->description) {
+                        'created' => 'creó',
+                        'updated' => 'editó',
+                        'deleted' => 'eliminó',
+                        default => $log->description,
+                    } . ' ' . match (class_basename($log->subject_type)) {
+                        'Project' => 'el proyecto',
+                        'Activity' => 'la actividad',
+                        'Client' => 'el cliente',
+                        'Team' => 'el equipo',
+                        default => 'un registro',
+                    } . ' ' . ($log->subject?->name ?? ''),
+
+                    'icon' => match ($log->description) {
+                        'created' => 'PhPlus',
+                        'updated' => 'PhPencilSimple',
+                        'deleted' => 'PhTrash',
+                        default => 'PhFileText',
+                    },
+
+                    'color' => match ($log->description) {
+                        'created' => 'text-success badge-soft badge-success',
+                        'updated' => 'text-info badge-soft badge-info',
+                        'deleted' => 'text-error badge-soft badge-error',
+                        default => 'text-zinc-500 badge-ghost',
+                    },
+
+                    'at' => $log->created_at,
+                ]);
+
         }
 
         return inertia('Home/HomePage', [
