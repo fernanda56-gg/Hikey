@@ -19,7 +19,9 @@
         v-if="hasRole('team-leader')"/>
 
         <!-- * usuario regular -->
-        <DashboardUser v-if="hasRole('user')" />
+        <DashboardUser :userName="userName" :myProjects="myProjects" :myActivities="myActivities" :dueActivities="dueActivities" :completedActivities="completedActivities"
+        :myTeams="myTeams"
+        v-if="hasRole('user')" />
     </AppLayout>
 </template>
 
@@ -53,6 +55,9 @@ defineProps({
     myProjects: Array,
     activitiesToReview: Array,
     activitiesAvailable: Array,
-    dueActivities: Array
+    dueActivities: Array,
+    myActivities: Array,
+    completedActivities: Array,
+    myTeams: Array
 })
 </script>

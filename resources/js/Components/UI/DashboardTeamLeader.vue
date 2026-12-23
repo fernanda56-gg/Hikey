@@ -133,7 +133,7 @@
             <!-- ! Contenedor de actividades vencidas y por vencer -->
             <div class="card md:w-96 w-86 max-w-3xl overflow-y-auto h-90 scrollbar-thin scroll-smooth bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
-                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades vencidas y por vencer</h2>
+                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades próximas a vencer</h2>
 
                     <!-- * Cuando si hay actividades próximas a vencer -->
                     <ul class="space-y-4 mt-3">

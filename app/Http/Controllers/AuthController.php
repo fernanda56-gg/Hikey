@@ -59,6 +59,13 @@ class AuthController extends Controller
     $totalTeams = 0;
     $totalActivities = 0;
     $companyId = 0;
+    $myProjects = 0;
+    $activitiesToReview = 0;
+    $dueActivities = 0;
+    $activitiesAvailable = 0;
+    $myActivities = 0;
+    $completedActivities = 0;
+    $myTeams = 0;
 
     $userByRole = collect();
     $activitiesByStatus = collect();
@@ -362,6 +369,87 @@ class AuthController extends Controller
 
         }
 
+        // ! El user solo puede acceder a los proyectos que le fueron asignados
+        if ($user->hasRole('user')) {
+
+            // ? Se obtiene los proyectos en los que el usuario es líder
+            $projectIds = $user->project_team()
+                ->wherePivot('role', 'Miembro')
+                ->pluck('projects.id');
+
+            // ? Conteo de proyectos
+            $myProjects = Project::whereIn('id', $projectIds)
+            ->with(['area:id,name'])
+            ->withCount([
+                'activity',
+                'activity as completed_count' => fn($q) => $q->where('status', 'Completado'),
+            ])
+            ->get()
+            ->map(fn ($p) => [
+                    'id'        => $p->id,
+                    'name'      => $p->name,
+                    'status'    => $p->status,
+                    'area'      => $p->area?->name,
+                    'progress'  => $p->activity_count
+                        ? round($p->completed_count / $p->activity_count * 100)
+                        : 0,
+                ]);
+
+            // ? Conteo de actividades
+            $myActivities = Activity::whereIn('project_id', $projectIds)
+            ->where('status', '!=', 'Completado')
+            ->with(['project:id,name'])
+            ->get()
+            ->map(fn ($a) => [
+                'id' => $a->id,
+                'name' => $a->name,
+                'priority' => $a->priority,
+                'status' => $a->status,
+                'project_id' => $a->project_id,
+                'project_name' => $a->project?->name
+            ]);
+
+            // ? Conteo de actividades próximas a vencer
+            $tomorrow = today()->addDay();
+            $dueActivities = Activity::whereIn('project_id', $projectIds)
+                ->whereNotNull('due_date')
+                ->whereDate('due_date', '<=', $tomorrow)
+                ->where('status', '!=', 'Completado')
+                ->with(['project:id,name'])
+                ->get()
+                ->map(function ($a) {
+                    $due = Carbon::parse($a->due_date)->startOfDay();
+
+                    return [
+                        'id'           => $a->id,
+                        'name'         => $a->name,
+                        'status'       => $a->status,
+                        'project_id'   => $a->project_id,
+                        'project_name' => $a->project?->name,
+                        'due_date'     => $a->due_date,
+                        'when'         => $due->lt(today()) ? 'Vencida' : ($due->eq(today()) ? 'Vence hoy' : 'Vence mañana'),
+                    ];
+                });
+
+            // ? Conteo de actividades completadas
+            $completedActivities = Activity::whereIn('project_id', $projectIds)
+                ->where('status', '===', 'Completado')
+                ->count();
+
+            // ? Conteo de equipos
+            $myTeams = $user->project_team()
+                ->where('projects.status', '!=', 'Completado')
+                ->withCount('activity')
+                ->get()
+                ->map(fn ($p) => [
+                    'id' => $p->id,
+                    'name' => $p->name,
+                    'status' => $p->status,
+                    'role'   => $p->pivot->role,
+                ]);
+
+        }
+
         return inertia('Home/HomePage', [
             'companyId' => $companyId,
             'totalUsers' => $totalUsers,
@@ -393,6 +481,9 @@ class AuthController extends Controller
             'activitiesToReview' => $activitiesToReview,
             'activitiesAvailable' => $activitiesAvailable,
             'dueActivities' => $dueActivities,
+            'myActivities' => $myActivities,
+            'completedActivities' => $completedActivities,
+            'myTeams' => $myTeams,
             'recentActivity' => $recentActivity
         ]);
     }
