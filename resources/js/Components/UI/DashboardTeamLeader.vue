@@ -260,7 +260,7 @@
         </div>
 
         <!-- ? Contenedor de gráficas -->
-        <div class="flex items-center justify-center gap-8 flex-col md:flex-row p-4">
+        <div class="flex items-start justify-center gap-8 flex-col md:flex-row p-4">
 
             <!-- ! Contenedor de actividad reciente -->
             <div class="flex items-center md:px-4 px-0">
@@ -300,6 +300,72 @@
                 </div>
             </div>
 
+            <!-- ! Card de equipo de usuario -->
+            <div
+                class="card md:w-96 w-86 max-w-3xl overflow-y-auto h-70 scrollbar-thin scroll-smooth bg-base-200 card-xs md:card-sm shadow-sm">
+                <div class="card-body">
+                    <h2 class="card-title md:text-xl text-lg font-black text-neutral">Mis Equipos</h2>
+
+                    <!-- * Cuando el user ya pertenece a algún equipo -->
+                    <ul class="space-y-4 mt-3">
+                        <li v-for="team in myTeams" :key="team.id"
+                            class="flex flex-col gap-1 rounded-lg border border-base-300 bg-base-100 shadow-sm p-3">
+
+                            <div class="flex items-start justify-start gap-2">
+
+                                <!-- ! Nombre de la actividad -->
+                                <IconBox color="cyan">
+                                    <PhUsersThree class="size-5" />
+                                </IconBox>
+                                <div class="flex flex-col gap-1">
+                                    <span class="font-semibold text-neutral text-sm">
+                                        {{ team.name }}
+                                    </span>
+
+                                    <div class="flex items-center gap-2">
+
+                                        <!-- ! Status del proyecto -->
+                                        <div class="text-xs flex items-center gap-1 font-semibold">
+                                            <span :class="[
+                                                team.status === 'Pendiente' ? 'badge badge-soft badge-error badge-sm rounded-lg font-semibold' :
+                                                    team.status === 'En progreso' ? 'badge badge-soft badge-warning badge-sm rounded-lg font-semibold' :
+                                                        'badge badge-soft badge-success badge-sm rounded-lg font-semibold'
+                                            ]">{{ team.status }}</span>
+                                        </div>
+
+                                        <!-- ! Rol de user en el equipo -->
+                                        <div class="flex items-center gap-1 font-semibold text-xs">
+                                            <span :class="[
+                                                team.role === 'Miembro' ? 'badge badge-soft badge-info badge-sm rounded-lg font-semibold' :
+                                                    'badge badge-soft badge-success badge-sm rounded-lg font-semibold'
+                                            ]">
+                                                {{ team.role }}
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                                <!-- ! Link de la actividad -->
+                                <div class="flex justify-end ml-auto">
+                                    <Link :href="route('projects.show', { project: team.id })">
+                                        <PhArrowSquareOut class="text-neutral size-4 hover:text-zinc-500 duration-200"
+                                            weight="bold" />
+                                    </Link>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <!-- * Cuando el user aún no ha sido asignado a ningún equipo -->
+                    <div v-if="!myTeams.length"
+                        class="flex items-center justify-center min-h-full gap-1 text-zinc-400/60">
+                        <PhXCircle class="size-6" weight="bold" />
+                        <span class="font-semibold text-base">Aún no perteneces a ningún equipo</span>
+                    </div>
+                </div>
+            </div>
+
             <!-- ! Contenedor de carga de miembro -->
             <div class="card md:w-96 w-86 bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
@@ -322,7 +388,7 @@
 
 <script setup>
 import { computed } from 'vue';
-import { PhXCircle, PhArrowSquareOut, PhCode, PhChartLineUp, PhPerson, PhCoins, PhGearSix, PhLightbulbFilament, PhPlus, PhPencilSimple, PhTrash, PhFileText, PhTestTube, PhFlagBanner, PhClipboardText, PhWarning, PhKanban } from '@phosphor-icons/vue';
+import { PhXCircle, PhArrowSquareOut, PhCode, PhChartLineUp, PhPerson, PhCoins, PhGearSix, PhLightbulbFilament, PhPlus, PhUsersThree, PhPencilSimple, PhTrash, PhFileText, PhTestTube, PhFlagBanner, PhClipboardText, PhWarning, PhKanban } from '@phosphor-icons/vue';
 import { Link } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
 import IconBox from './IconBox.vue';
@@ -335,6 +401,7 @@ const props = defineProps({
     activitiesAvailable: Array,
     dueActivities: Array,
     stats: Object,
+    myTeams: Array,
     recentActivity: Object
 })
 

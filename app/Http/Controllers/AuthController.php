@@ -328,6 +328,18 @@ class AuthController extends Controller
                 ->groupBy('status')
                 ->pluck('total', 'status');
 
+            // ? Conteo de equipos
+            $myTeams = $user->project_team()
+                ->where('projects.status', '!=', 'Completado')
+                ->withCount('activity')
+                ->get()
+                ->map(fn ($p) => [
+                    'id' => $p->id,
+                    'name' => $p->name,
+                    'status' => $p->status,
+                    'role'   => $p->pivot->role,
+                ]);
+
             // * Info de la actividad reciente en la empresa del user
             $recentActivity = ActivityLog::with(['causer', 'subject'])
                 ->whereHasMorph('causer', [User::class], function ($q) use ($projectIds) {

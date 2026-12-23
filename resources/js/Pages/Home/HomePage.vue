@@ -15,7 +15,7 @@
 
         <!-- * líder de equipo -->
         <DashboardTeamLeader :userName="userName" :myProjects="myProjects" :activitiesToReview="activitiesToReview" :activitiesAvailable="activitiesAvailable"
-        :dueActivities="dueActivities" :stats="stats" :recentActivity="recentActivity"
+        :dueActivities="dueActivities" :stats="stats" :recentActivity="recentActivity" :myTeams="myTeams"
         v-if="hasRole('team-leader')"/>
 
         <!-- * usuario regular -->

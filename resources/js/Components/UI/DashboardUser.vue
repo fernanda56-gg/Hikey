@@ -210,27 +210,28 @@
             </div>
 
             <!-- ! Card de actividades completadas -->
-                <div class="card w-55 max-w-3xl bg-base-200 card-xs md:card-sm shadow-sm">
-                    <div class="card-body">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center justify-start gap-2">
-                                <IconBox color="green">
-                                    <PhSealCheck class="size-6" />
-                                </IconBox>
-                                <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades completadas</h2>
-                            </div>
+            <div class="card w-55 max-w-3xl bg-base-200 card-xs md:card-sm shadow-sm">
+                <div class="card-body">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center justify-start gap-2">
+                            <IconBox color="green">
+                                <PhSealCheck class="size-6" />
+                            </IconBox>
+                            <h2 class="card-title md:text-xl text-lg font-black text-neutral">Actividades completadas
+                            </h2>
                         </div>
-                        <div class="flex items-start justify-start flex-col gap-2">
-                            <p class="text-4xl font-semibold text-neutral font-stretch-250%">{{ completedActivities }}</p>
-                            <div class="flex items-center justify-start gap-2">
-                                <PhCircle class="size-2 text-[#059669]" weight="fill" />
-                                <span class="text-sm font-light text-zinc-400">Actividades completadas</span>
-                            </div>
+                    </div>
+                    <div class="flex items-start justify-start flex-col gap-2">
+                        <p class="text-4xl font-semibold text-neutral font-stretch-250%">{{ completedActivities }}</p>
+                        <div class="flex items-center justify-start gap-2">
+                            <PhCircle class="size-2 text-[#059669]" weight="fill" />
+                            <span class="text-sm font-light text-zinc-400">Actividades completadas</span>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                <!-- ! Card de equipo de usuario -->
+            <!-- ! Card de equipo de usuario -->
             <div
                 class="card w-75 max-w-3xl overflow-y-auto h-70 scrollbar-thin scroll-smooth bg-base-200 card-xs md:card-sm shadow-sm">
                 <div class="card-body">
@@ -267,7 +268,7 @@
                                         <div class="flex items-center gap-1 font-semibold text-xs">
                                             <span :class="[
                                                 team.role === 'Miembro' ? 'badge badge-soft badge-info badge-sm rounded-lg font-semibold' :
-                                                'badge badge-soft badge-success badge-sm rounded-lg font-semibold'
+                                                    'badge badge-soft badge-success badge-sm rounded-lg font-semibold'
                                             ]">
                                                 {{ team.role }}
                                             </span>
@@ -278,7 +279,7 @@
 
                                 <!-- ! Link de la actividad -->
                                 <div class="flex justify-end ml-auto">
-                                    <Link :href="route('projects.show', {project: team.id})">
+                                    <Link :href="route('projects.show', { project: team.id })">
                                         <PhArrowSquareOut class="text-neutral size-4 hover:text-zinc-500 duration-200"
                                             weight="bold" />
                                     </Link>
@@ -304,9 +305,9 @@ import { computed } from 'vue';
 import { Link } from '@inertiajs/vue3';
 import { route } from 'ziggy-js';
 import IconBox from './IconBox.vue';
-import { PhXCircle, PhArrowSquareOut, PhCode, PhChartLineUp, PhPerson, PhCoins, PhGearSix, PhLightbulbFilament, PhClipboardText, PhIdentificationBadge, PhFlagBanner, PhUsersThree, PhKanban, PhWarning, PhCircle, PhSealCheck } from '@phosphor-icons/vue';
+import { PhXCircle, PhArrowSquareOut, PhCode, PhChartLineUp, PhPerson, PhCoins, PhGearSix, PhLightbulbFilament, PhClipboardText, PhFlagBanner, PhUsersThree, PhKanban, PhWarning, PhCircle, PhSealCheck } from '@phosphor-icons/vue';
 
-const props = defineProps({
+defineProps({
     userName: String,
     myProjects: Array,
     myActivities: Array,
