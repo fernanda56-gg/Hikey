@@ -68,7 +68,7 @@
 
                 <!--Botón de iniciar sesión-->
                 <div class="mt-16 flex items-center justify-center">
-                    <button type="submit" class="bg-primary w-full p-4 font-bold uppercase rounded-lg m-4 cursor-pointer text-black hover:bg-primary-content hover:duration-200 duration-200">iniciar sesión</button>
+                    <button type="submit" class="btn btn-block rounded-xl font-black text-black uppercase btn-primary">iniciar sesión</button>
                 </div>
             </form>
         </div>
