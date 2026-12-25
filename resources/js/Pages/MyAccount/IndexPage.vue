@@ -11,7 +11,7 @@
                 <div class="flex items-center gap-3">
                     <div class="avatar">
                         <div class="md:w-24 w-16 rounded">
-                            <img :src="user.profile_photo_url ?? 'https://img.daisyui.com/images/profile/demo/batperson@192.webp'"  />
+                            <img :src="user.profile_photo_url ?? 'https://img.daisyui.com/images/profile/demo/yellingcat@192.webp'"  />
                         </div>
                     </div>
 
@@ -19,10 +19,10 @@
                         <!-- Input y botón para subir archivo el input es invisible -->
                         <input type="file" name="profile-photo" ref="fileInput" @change="storeProfilePhoto" class="hidden">
 
-                        <button type="button" @click="fileInput.click()" :disabled="form.processing" class="btn btn-info text-white btn-sm md:btn-md border-0 shadow-none">
+                        <button type="button" @click="fileInput.click()" :disabled="form.processing" class="btn btn-info text-white btn-sm rounded-lg">
                             <span class="flex items-center md:space-x-1">
                                 <PhUploadSimple class="md:size-5 size-4" weight="bold" />
-                                <span class="font-black hidden md:flex">{{ form.processing ? 'Subiendo...' : 'Actualizar' }}</span>
+                                <span class="font-black hidden md:flex">{{ form.processing ? 'Subiendo...' : 'Actualizar foto' }}</span>
                             </span>
                         </button>
                     </div>
@@ -82,15 +82,15 @@
 
                         <!-- ? Botón de actualización y borrar cuenta-->
                         <div class="flex items-center mt-8 gap-2 w-full">
-                            <button type="submit" class=" btn bg-primary-content btn-sm p-2 border-0 rounded-lg text-black text-sm font-bold cursor-pointer tracking-wide">
+                            <button type="submit" class="btn btn-primary rounded-lg text-black">
                                 Actualizar
                             </button>
 
-                            <button @click="resetValues" class="btn p-2 rounded-lg btn-sm btn-outline border-2 hover:bg-neutral-300 text-neural text-sm font-bold cursor-pointer tracking-wide">
+                            <button @click="resetValues" class="btn btn-ghost rounded-lg text-neutral">
                                 Cancelar
                             </button>
 
-                            <button type="button" class="btn btn-sm ml-auto btn-error outline-none border-0 hover:duration-200 duration-200 hover:bg-red-700 p-2 rounded-lg text-white text-sm font-semibold cursor-pointer tracking-wide"
+                            <button type="button" class="btn ml-auto btn-error text-white rounded-lg"
                                 @click="deleteAcc.reset(); deleteAccountDialog?.showModal()">
                                 Borrar cuenta
                             </button>
@@ -133,7 +133,7 @@
 
                 <label class="tab bg-base-100 has-checked:bg-base-200 border-0 has-checked:border-2 hover:duration-200 duration-200 border-base-300">
                     <input type="radio" name="my_tabs_4"/>
-                    <PhPassword class="size-6 md:size-5 mx-1" />
+                    <PhLockSimple class="size-6 md:size-5 mx-1" />
                     <span class="font-black uppercase text-xs md:text-sm">Cambiar contraseña</span>
                 </label>
 
@@ -149,8 +149,8 @@
                                     <input :type="inputType.current_password ? 'text' : 'password'" class="bg-base-100 rounded-lg p-2 pr-10 text-neutral w-full focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50"/>
                                     <!-- botón para ocultar contraseña -->
                                     <button type="button" @click="showPass('current_password')" class="absolute right-2 top-1/2 -translate-y-1/2">
-                                        <PhEyeClosed weight="duotone" v-if="!inputType.current_password" class="text-neutral size-5" />
-                                        <PhEye weight="duotone" v-else class="text-neutral size-6" />
+                                        <PhEyeClosed v-if="!inputType.current_password" class="text-neutral size-5" />
+                                        <PhEye v-else class="text-neutral size-6" />
                                     </button>
                                 </div>
                                 <!--Contenedor de error en input-->
@@ -169,8 +169,8 @@
                                     <input :type="inputType.password ? 'text' : 'password'" class="bg-base-100 rounded-lg p-2 pr-10 text-neutral w-full focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50"/>
                                     <!-- botón para ocultar contraseña -->
                                     <button type="button" @click="showPass('password')" class="absolute right-2 top-1/2 -translate-y-1/2">
-                                        <PhEyeClosed weight="duotone" v-if="!inputType.password" class="text-neutral size-5" />
-                                        <PhEye weight="duotone" v-else class="text-neutral size-6" />
+                                        <PhEyeClosed v-if="!inputType.password" class="text-neutral size-5" />
+                                        <PhEye v-else class="text-neutral size-6" />
                                     </button>
                                 </div>
                                 <!--Contenedor de error en input-->
@@ -186,8 +186,8 @@
                                     <input :type="inputType.password_confirmation ? 'text' : 'password'" class="bg-base-100 rounded-lg p-2 pr-10 text-neutral w-full focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-opacity-50"/>
                                     <!-- botón para ocultar contraseña -->
                                     <button type="button" @click="showPass('password_confirmation')" class="absolute right-2 top-1/2 -translate-y-1/2">
-                                        <PhEyeClosed weight="duotone" v-if="!inputType.password_confirmation" class="text-neutral size-5" />
-                                        <PhEye weight="duotone" v-else class="text-neutral size-6" />
+                                        <PhEyeClosed v-if="!inputType.password_confirmation" class="text-neutral size-5" />
+                                        <PhEye v-else class="text-neutral size-6" />
                                     </button>
                                 </div>
                                 <!--Contenedor de error en input-->
@@ -200,7 +200,7 @@
 
                         <!-- ! Botón para actualizar la contraseña -->
                         <div class="flex items-center mt-8 gap-2">
-                            <button type="submit" class="btn bg-primary-content w-full p-2 rounded-lg text-black text-base font-bold cursor-pointer tracking-wide border-0">
+                            <button type="submit" class="btn btn-block rounded-xl btn-primary text-black font-semibold text-base">
                                 Cambiar contraseña
                             </button>
                         </div>
@@ -218,7 +218,7 @@ import { PhUploadSimple } from '@phosphor-icons/vue';
 import { route } from 'ziggy-js';
 import { useForm } from '@inertiajs/vue3';
 import { ref, reactive } from 'vue';
-import { PhWarningCircle, PhUserFocus, PhPassword, PhEyeClosed, PhEye } from '@phosphor-icons/vue';
+import { PhWarningCircle, PhUserFocus, PhLockSimple, PhEyeClosed, PhEye } from '@phosphor-icons/vue';
 
 const props = defineProps({
     'user': Object,
