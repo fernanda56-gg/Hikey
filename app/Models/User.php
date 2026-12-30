@@ -126,13 +126,17 @@ class User extends Authenticatable implements MustVerifyEmail
         $query
             ->when(
                 $filters['role'] ?? false,
-                fn($query, $value) => $query->whereHas('roles', function ($query) use ($value) {
-                    $query->where('name', $value);
+                fn($query, $value) => $query->whereHas('roles', fn($q) => $q->where('name', $value))
+            )
+            ->when(
+                $filters['search'] ?? false,
+                fn($query, $value) => $query->where(function ($q) use ($value) {
+                    $q->where('name', 'like', "%{$value}%")
+                        ->orWhere('last_name', 'like', "%{$value}%")
+                        ->orWhereRaw("CONCAT(name, ' ', last_name) like ?", ["%{$value}%"]);
                 })
-            )->when(
-                $filters['name'] ?? false,
-                fn($query, $value) => $query->where('name', 'like', "%$value%")
             );
+
         return $query;
     }
 

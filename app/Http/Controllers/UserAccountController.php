@@ -27,7 +27,7 @@ class UserAccountController extends Controller
         $query = User::with('roles')->MostRecent();
 
         /* Para acceder a los campos del filtro */
-        $filters = $request->only(['name', 'role']);
+        $filters = $request->only(['role', 'search']);
         $roles = Role::select('id', 'name')->get();
 
         $userAccounts = $query->filter($filters)->paginate(10)->withQueryString();
